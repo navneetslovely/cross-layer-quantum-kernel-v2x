@@ -2,7 +2,7 @@
 """ROC and precision-recall curves for Fig. 2.
 
 Top row: dev_grid, matched N (the matched-N detectors of Table III; packet loss 0, seed-7
-leakage-safe split, 26,392 test windows). Bottom row: VeReMi NextGen (binary task, full
+sender-grouped split, 26,392 test windows). Bottom row: VeReMi NextGen (binary task, full
 feature set, seed 7, official test split). Curves are downsampled for plotting;
 scripts/render_figures.py draws Fig. 2 from the output.
 

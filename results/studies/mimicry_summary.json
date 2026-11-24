@@ -180,11 +180,11 @@
       }
     },
     "base_auc_dos_vs_benign_rf": 0.99946743724494,
-    "mechanism": "DoS is rate-defined and the substitution never touches rate/timing features; recall lost under mimicry therefore measures reliance on substitutable (mobility/plausibility) features. The RF spreads weight onto the mobility block (see importances), so benign-looking mobility values flip its DoS windows; the trained cross-layer QSVM anchors DoS on the network-block rate signal and keeps recall.",
+    "mechanism": "DoS is rate-defined and the substitution never touches rate/timing features; recall lost under mimicry therefore measures reliance on substitutable (mobility/plausibility) features at the threshold in use. The RF spreads weight onto the mobility block (see importances), so benign-looking mobility values flip its DoS windows at its default threshold. The recalls above are at each model's default threshold, which gives each model a different false-positive rate; at common validation-calibrated rates the ordering of the models depends on the rate (mimicry_common_fpr.csv).",
     "threshold_calibration": {
       "qsvm_crosslayer": "margin threshold 0.0 (SVM decision function sign)",
       "random_forest/xgboost": "probability threshold 0.5",
-      "fpr_note": "benign windows are untouched by the substitution, so each model's FPR is unchanged by construction; recall_before/after are therefore compared at each model's own fixed operating point (not at matched FPR) -- the published caveat stands, and threshold_protocol supplies validation-calibrated matched-FPR points."
+      "fpr_note": "benign windows are untouched by the substitution, so each model's FPR is unchanged by construction; recall_before/after are therefore compared at each model's own fixed operating point (not at matched FPR). mimicry_common_fpr.csv (studies/mimicry_kernel_control.py) gives the recalls at common validation-calibrated false-positive rates, with an RBF-SVM on the same inputs."
     }
   }
 }

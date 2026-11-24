@@ -715,7 +715,7 @@ def main() -> None:
     q_cfgs = cfgs["qsvm_crosslayer"]
     classical = [m for m in df.model if not m.startswith("qsvm_")]
     # The classical comparators that BEAT the cross-layer QSVM over the three
-    # leakage-safe splits (three_splits.csv / results/dev_grid_multiseed: ROC-AUC
+    # sender-grouped splits (three_splits.csv / results/dev_grid_multiseed: ROC-AUC
     # rbf_svm 0.928+-0.005, random_forest 0.932+-0.010, xgboost 0.932+-0.008 vs
     # qsvm_crosslayer 0.899+-0.027). The MLP is a matched-N Table-I row but is not in
     # the 3-seed set, so it is listed separately rather than claimed as "beats".
@@ -766,7 +766,7 @@ def main() -> None:
             },
             "verdict": ("CLASSICAL >= QUANTUM on the main binary comparison. Each of "
                         "the three classical comparators that beat the cross-layer QSVM "
-                        "over the three leakage-safe splits was searched at least as "
+                        "over the three sender-grouped splits was searched at least as "
                         f"hard as it: random_forest {fits['random_forest']} fits (1.0x "
                         f"the QSVM's {q_fits}), rbf_svm {fits['rbf_svm']} "
                         f"({round(fits['rbf_svm'] / q_fits, 1)}x), xgboost "

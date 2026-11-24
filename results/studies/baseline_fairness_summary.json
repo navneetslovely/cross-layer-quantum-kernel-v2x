@@ -30,7 +30,7 @@
         "seed": 7,
         "grouped_by": "sender group"
       },
-      "preexisting": "none found anywhere in results/ (searched all CSVs for __full/matched rows with n_train<10k)"
+      "preexisting": "none: every classical row of the packet-loss run, matched and __full alike, is fitted on the eight PCA coordinates"
     },
     "seeds": {
       "split_and_cap": 7,
@@ -85,9 +85,9 @@
     },
     {
       "fact": "who_sees_the_19_raw_features",
-      "answer": "ONLY the '(full N)' classical rows",
-      "evidence": "The __full variants fit on data.X (the 19 raw window features, scaled inside each model's own pipeline) with the train split capped at full_cap=15,000 -> 15,048 windows. The published Table-I '(full N)' rows therefore change BOTH the sample count (3,023 -> 15,048) AND the input representation (8-dim PCA -> 19 raw features) at once; baseline_fairness comparison (ii) disentangles this. The quantum models never see the 19 raw features (the 8 qubits encode the 8 reduced angles).",
-      "file_line": "src/qkv2x/experiments/common.py:356-365; src/qkv2x/experiments/packetloss.py:97-109; configs/experiments/packetloss.yaml::full_cap"
+      "answer": "No published row; only comparison (ii) of this script",
+      "evidence": "The '(full N)' rows are produced by run_model(model, data, Xr, {tr: tr_full, ...}) with the plain model name, so they take the same classical branch as the matched rows and are fitted on Xr (the eight PCA coordinates), with the train split capped at full_cap=15,000 -> 15,048 windows; `<model>__full` is only the row label. The published '(full N)' rows therefore change the sample count (3,023 -> 15,048) and nothing else. The `<model>_full` branch of run_model, which fits on data.X (the 19 raw window features), is not called by the packet-loss experiment. Comparison (ii) of this script gives the classical models the 19 raw features at the matched sample count. The quantum models never see the 19 raw features (the 8 qubits encode the 8 reduced angles).",
+      "file_line": "src/qkv2x/experiments/packetloss.py:97-109; src/qkv2x/experiments/common.py:346-354 (branch used), 356-365 (raw-feature branch, not called); configs/experiments/packetloss.yaml::full_cap"
     },
     {
       "fact": "same_test_set_everywhere",
@@ -273,11 +273,11 @@
         "source": "computed by baseline_fairness (this script)"
       }
     ],
-    "iii_fullN_19feat_published": [
+    "iii_fullN_8dim_published": [
       {
         "model": "rbf_svm",
         "n_train": 15048,
-        "n_features": 19,
+        "n_features": 8,
         "pr_auc": 0.8815090104,
         "roc_auc": 0.9144268997,
         "f1": 0.8238663484,
@@ -291,7 +291,7 @@
       {
         "model": "random_forest",
         "n_train": 15048,
-        "n_features": 19,
+        "n_features": 8,
         "pr_auc": 0.8868746199,
         "roc_auc": 0.9282848323,
         "f1": 0.8239766082,
@@ -305,7 +305,7 @@
       {
         "model": "mlp",
         "n_train": 15048,
-        "n_features": 19,
+        "n_features": 8,
         "pr_auc": 0.8760598905,
         "roc_auc": 0.912411945,
         "f1": 0.822605364,

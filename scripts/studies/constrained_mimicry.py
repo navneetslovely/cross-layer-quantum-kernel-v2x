@@ -16,8 +16,8 @@ makes the published evasion an UPPER BOUND on attacker strength.
 WHAT THIS SCRIPT DOES (self-contained; mimicry_evasion.py is NOT modified -- the
 scoring path, envelopes, seed, K, models and thresholds are copied from it):
   Constrained donor rule -- one donor STREAM per attacker STREAM.
-   1. Attack test windows are grouped by `groups` (the physical-transmitter id
-      used everywhere in this project for leakage-safe splitting) and ordered by
+   1. Attack test windows are grouped by `groups` (the physical-transmitter id,
+      the group key of the VeReMi NextGen configuration) and ordered by
       `t_end` inside each group.  366 attacker streams cover the 517 attack test
       windows; no attacker stream mixes two attack types (verified at runtime),
       so per-attack grouping is well defined.
@@ -566,8 +566,8 @@ def main() -> None:
                                     "temporal coherence from the pool "
                                     "restriction. Control RNG seed "
                                     f"{CONTROL_SEED} (kept off the main stream).",
-            "grouping": "`groups` = physical transmitter id (leakage-safe "
-                        "grouping used throughout the project); `t_end` orders "
+            "grouping": "`groups` = physical transmitter id (the group key of the "
+                        "VeReMi NextGen configuration); `t_end` orders "
                         "windows within a stream, ties broken by row index.",
             "donor_pool": "benign TRAIN windows (identical to the published "
                           "attack), grouped into streams; feasible pool for an "

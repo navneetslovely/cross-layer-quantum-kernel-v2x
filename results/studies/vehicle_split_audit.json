@@ -1,0 +1,50 @@
+{
+ "vehicle_s7": {
+  "n_train": 48087,
+  "n_val": 13688,
+  "n_test": 28778,
+  "pos_test": 7459,
+  "physical_vehicles_on_more_than_one_side": 0,
+  "test_windows_sharing_a_vehicle_with_train": 0
+ },
+ "sender_s7": {
+  "n_train": 50241,
+  "n_val": 13920,
+  "n_test": 26392,
+  "pos_test": 5752,
+  "physical_vehicles_on_more_than_one_side": 67,
+  "test_windows_sharing_a_vehicle_with_train": 2034
+ },
+ "vehicle_s17": {
+  "n_train": 49262,
+  "n_val": 14236,
+  "n_test": 27055,
+  "pos_test": 6327,
+  "physical_vehicles_on_more_than_one_side": 0,
+  "test_windows_sharing_a_vehicle_with_train": 0
+ },
+ "sender_s17": {
+  "n_train": 49714,
+  "n_val": 13530,
+  "n_test": 27309,
+  "pos_test": 6468,
+  "physical_vehicles_on_more_than_one_side": 75,
+  "test_windows_sharing_a_vehicle_with_train": 2369
+ },
+ "vehicle_s27": {
+  "n_train": 49794,
+  "n_val": 13096,
+  "n_test": 27663,
+  "pos_test": 7072,
+  "physical_vehicles_on_more_than_one_side": 0,
+  "test_windows_sharing_a_vehicle_with_train": 0
+ },
+ "sender_s27": {
+  "n_train": 50782,
+  "n_val": 13061,
+  "n_test": 26710,
+  "pos_test": 6453,
+  "physical_vehicles_on_more_than_one_side": 75,
+  "test_windows_sharing_a_vehicle_with_train": 1980
+ }
+}

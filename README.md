@@ -129,12 +129,13 @@ python -m qkv2x.cli experiment --config configs/experiments/sybil_ablation.yaml 
 python -m qkv2x.cli experiment --config configs/experiments/intensity.yaml       # attack magnitude (also _drift, _datafalsification)
 python -m qkv2x.cli experiment --config configs/experiments/veremi.yaml          # VeReMi
 python -m qkv2x.cli experiment --config configs/experiments/veremi_nextgen.yaml  # VeReMi NextGen
-python scripts/dev_multiseed.py           # three leakage-safe splits (checkpoints reused by Sec. 5 studies)
+python scripts/dev_multiseed.py           # three sender-grouped splits (checkpoints reused by Sec. 5 studies)
+python scripts/dev_multiseed.py --group-key vehicle   # same protocol, splits grouped by physical vehicle (Sec. VII-A)
 python scripts/multiseed_baselines.py     # NextGen secondary baselines over three seeds
 python scripts/feature_ablation.py        # mobility-only / network-only blocks (Table IV)
 python scripts/controllability_tags.py    # controllable vs non-controllable feature tags
 python scripts/controllability.py         # D_full and Y per attack family (Fig. 4)
-python scripts/separability_grouped.py    # transmitter-grouped divergence
+python scripts/separability_grouped.py    # sender-grouped divergence
 python scripts/magnitude_axis.py          # magnitude monotonicity over three attack families
 python scripts/crossreceiver_fusion.py    # cross-receiver fusion
 python scripts/mimicry_evasion.py         # white-box mimicry (Sec. VIII-A)
@@ -164,13 +165,15 @@ quoted in the paper, plus the data CSVs.
 | `divergence.py`, `correlations.py`, `per_model_correlation.py`, `veremi_separability.py` | grouped cross-fitted divergence, per-dataset and per-model correlations, VeReMi as third dataset, Stouffer combination | Sec. VII-D | `divergence_*`, `correlations*`, `per_model_*`, `veremi_*`, `three_dataset_correlations.json` |
 | `entanglement_ablation.py`, `kta_restarts.py`, `domain_matched_kernel.py` | topology x training ablation, five alignment restarts, classical block kernels on identical inputs | Sec. VII-E, Table IV | `entanglement_ablation_*`, `kta_restarts*`, `domain_kernel*`, `results/trained_parameters/` |
 | `three_splits.py` | three-split reporting | Table V | `three_splits*` |
+| `../dev_multiseed.py --group-key vehicle` | the three-split protocol with the split, the train and test caps, the quantum SVM's cross-validation folds and the bootstraps grouped by physical vehicle; split audit for both group keys; paired tests on every seed | Sec. VI, VII-A | `vehicle_split_*` |
 | `kta_equivalence.py`, `baseline_fairness.py`, `tuning_budget.py`, `param_sensitivity.py` | centred alignment, hyperparameter inventory, tuning budgets, one-at-a-time parameter sensitivity | Sec. IV-C, VII-A | `kta_equivalence*`, `baseline_fairness*`, `baseline_comparisons.csv`, `hyperparams.csv`, `tuning_budget*`, `param_sensitivity*`, `pca_variance.csv` |
 | `threshold_protocol.py` | validation-selected thresholds | Sec. VII-A | `threshold_protocol_summary.json`, `thresholds.csv` |
 | `inference_latency.py` | per-window inference cost | Sec. VII-B | `inference_latency.json` |
 | `can_seeds.py`, `fig_crossdataset.py` | CAN transfer over three seeds; Fig. 3 | Sec. VII-C, Fig. 3 | `can_seeds*`, `can_seeds/` |
 | `label_rule_sensitivity.py`, `packetloss_retention.py`, `fixed_span_loss.py` | label rule, packet-loss retention, fixed one-second spans | Sec. VII-F | `label_rule*`, `packetloss_*`, `fixed_span_*` |
 | `ensemble_fpr.py` | matched-FPR detector ensembles | Sec. VII-G | `ensemble_fpr*` |
-| `mimicry_ksweep.py`, `mimicry_ci.py`, `constrained_mimicry.py` | mimicry candidate budget, grouped CIs, temporally constrained attacker | Sec. VIII-A | `mimicry_*`, `constrained_mimicry*` |
+| `mimicry_kernel_control.py` | RBF-SVM on the same inputs under mimicry; all models at each model's default threshold and at common false-positive rates calibrated on validation data | Sec. VIII-A | `mimicry_control*`, `mimicry_common_fpr.csv` |
+| `mimicry_ksweep.py`, `mimicry_ci.py`, `constrained_mimicry.py` | mimicry candidate budget (Sec. VIII-A); grouped intervals and a temporally constrained attacker (supporting analyses) | Sec. VIII-A | `mimicry_ksweep.csv`, `mimicry_dos_by_k.csv`, `mimicry_ci*`, `mimicry_summary.json`, `constrained_mimicry*` |
 | `hardware_check.py`, `hardware_intervals.py` | 50-window hardware execution check, per-run intervals | Sec. VIII-B | `hardware_*` |
 | `gram_inputs_prep.py` + `../gpu_engine/gram_gpu.py` | Gram batches for the ablation and label-rule studies | Sec. VII-E, VII-F | inputs of `entanglement_ablation.py`, `label_rule_sensitivity.py` |
 
@@ -193,6 +196,7 @@ default initialisation behind the reported results.
 | Table III (main detection) | `full_paper_data/frontier/packetloss_dev__packetloss_results.csv` (`packet_loss == 0`), `packetloss_dev__significance.csv` | `configs/experiments/packetloss.yaml` |
 | Table IV (attribution) | `full_paper_data/frontier/feature_ablation__*.csv`, `results/studies/{entanglement_ablation,kta_restarts,domain_kernel}*` | Section 5 |
 | Table V (three splits) | `results/studies/three_splits*`, `kta_restarts*` | `dev_multiseed.py`, `studies/three_splits.py` |
+| Sec. VI (vehicles shared across the sender-grouped split), Sec. VII-A (splits grouped by physical vehicle) | `results/studies/vehicle_split_{audit.json,per_seed.csv,summary.csv,significance.csv}` | `dev_multiseed.py --group-key vehicle` |
 | Sec. III (physical-layer attacks, Sybil transmit power) | `full_paper_data/frontier/sybil_ablation__ablation_results.csv` | `configs/experiments/sybil_ablation.yaml` |
 | Sec. VII-B (scalability, cost) | `results/nystrom_scale/`, `results/qubit_scaling/`, `results/studies/inference_latency.json` | `nystrom_scale.py`, `qubit_scaling.py`, `studies/inference_latency.py` |
 | Sec. VII-C (CAN) | `results/studies/can_seeds*` | `road_ids.py`, `can_ids.py`, `studies/can_seeds.py` |
@@ -200,7 +204,7 @@ default initialisation behind the reported results.
 | Sec. VII-F (label rule, packet loss, attack magnitude) | `full_paper_data/frontier/{packetloss_dev__*,intensity_*,magnitude_axis.json}`, `results/studies/{label_rule,packetloss_*,fixed_span_*}*` | Sections 4.2 and 5 |
 | Sec. VII-G (operating points) | `results/studies/ensemble_fpr*`, `full_paper_data/frontier/crossreceiver__fusion_results.csv` | `studies/ensemble_fpr.py`, `crossreceiver_fusion.py` |
 | Table II flooding / DoS rows | `full_paper_data/frontier/flooding__*.csv` | `configs/sim/dev_grid_flooding.yaml` |
-| Sec. VIII-A (adaptive mimicry) | `full_paper_data/frontier/{evasion_results.csv,headline.json}`, `results/studies/{mimicry,constrained_mimicry}*` | `mimicry_evasion.py`, Section 5 |
+| Sec. VIII-A (adaptive mimicry; default thresholds and common false-positive rates, with the RBF-SVM control) | `results/studies/{mimicry_control.csv,mimicry_common_fpr.csv,mimicry_control_summary.json}`, `full_paper_data/frontier/{evasion_results.csv,headline.json}`, `results/studies/mimicry_ksweep.csv` | `mimicry_evasion.py`, `studies/mimicry_kernel_control.py`, Section 5 |
 | Sec. VIII-B (hardware) | `results/dev_grid_multiseed/ibm_hardware/`, `results/veremi_nextgen/ibm_hardware/`, `results/studies/hardware_*` | `ibm_devgrid_kernel.py`, Section 5 |
 
 `full_paper_data/sequences/` holds the labelled, windowed model inputs (see `MANIFEST.json`):
@@ -208,8 +212,12 @@ default initialisation behind the reported results.
 (5,999 windows, 23 features) and `veremi_original_windows.csv` (VeReMi per-window labels and model
 scores).
 
-Standard settings unless noted: windows of 10 messages with stride 5; 8-qubit cross-layer map trained by
-kernel-target alignment; PR-AUC and ROC-AUC with transmitter-grouped bootstrap CIs.
+Standard settings unless noted: non-overlapping windows of 10 messages (stride 10, at least 5 received);
+8-qubit cross-layer map trained by kernel-target alignment; PR-AUC and ROC-AUC with sender-grouped
+bootstrap CIs. Splits and bootstraps are grouped by claimed sender identity on `dev_grid` and VeReMi and
+by physical sender on VeReMi NextGen, whose pseudonyms rotate; `results/studies/vehicle_split_*` repeats
+the `dev_grid` three-split protocol with groups defined by physical vehicle. In result metadata,
+"transmitter group" and "sender group" both mean the group key of the dataset in question.
 
 ---
 
@@ -219,7 +227,7 @@ The measured kernels of all hardware runs are included as JSON (per-entry zero-o
 the exact statevector reference), so the hardware statistics recompute without a QPU:
 
 ```bash
-python scripts/studies/hardware_check.py      # needs the dev_grid feature table (Section 4.1) for the transmitter groups
+python scripts/studies/hardware_check.py      # needs the dev_grid feature table (Section 4.1) for the sender groups
 python scripts/studies/hardware_intervals.py
 ```
 

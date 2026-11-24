@@ -1,10 +1,11 @@
 """mimicry_ksweep.py -- adaptive-mimicry hardening: candidate-count sensitivity,
-common-realisation (transfer) control, and the DoS robustness-gap mechanism.
+common-realisation (transfer) control, and the default-threshold DoS gap.
 
 The attacks are per-model white-box attacks. Reports a common attack realisation
 across models, attack-wise outcomes, sensitivity to the candidate count (K = 8, 16,
-32, 64, 128), and explains why QSVM keeps 0.98 DoS recall while random forest keeps
-0.40 (threshold calibration and feature dependence).
+32, 64, 128), and examines why, at default thresholds, the QSVM keeps 0.98 DoS recall
+while random forest keeps 0.40 (threshold calibration and feature dependence). The
+comparison at common false-positive rates is studies/mimicry_kernel_control.py.
 
 Inputs: results/evasion/evasion_results{_k8,_k16,_common32,_k64,_k128}.csv produced
 by scripts/mimicry_evasion.py --k-cand ... / --common-donor (runs distributed across
@@ -161,11 +162,12 @@ def main() -> None:
     thr_facts = {
         "qsvm_crosslayer": "margin threshold 0.0 (SVM decision function sign)",
         "random_forest/xgboost": "probability threshold 0.5",
-        "fpr_note": "benign windows are untouched by the substitution, so each "
-                    "model's FPR is unchanged by construction; recall_before/after "
-                    "are therefore compared at each model's own fixed operating "
-                    "point (not at matched FPR) -- the published caveat stands, "
-                    "and threshold_protocol supplies validation-calibrated matched-FPR points.",
+        "fpr_note": "benign windows are untouched by the substitution, so each model's FPR is"
+                    " unchanged by construction; recall_before/after are therefore compared at"
+                    " each model's own fixed operating point (not at matched FPR)."
+                    " mimicry_common_fpr.csv (studies/mimicry_kernel_control.py) gives the"
+                    " recalls at common validation-calibrated false-positive rates, with an"
+                    " RBF-SVM on the same inputs.",
     }
 
     summary = {
@@ -190,13 +192,16 @@ def main() -> None:
             "rf_native_importance_split": native_split,
             "rf_permutation_auc_drop_dos_vs_benign": perm,
             "base_auc_dos_vs_benign_rf": base_auc,
-            "mechanism": "DoS is rate-defined and the substitution never touches "
-                         "rate/timing features; recall lost under mimicry therefore "
-                         "measures reliance on substitutable (mobility/plausibility) "
-                         "features. The RF spreads weight onto the mobility block "
-                         "(see importances), so benign-looking mobility values flip "
-                         "its DoS windows; the trained cross-layer QSVM anchors DoS "
-                         "on the network-block rate signal and keeps recall.",
+            "mechanism": "DoS is rate-defined and the substitution never touches"
+                         " rate/timing features; recall lost under mimicry therefore"
+                         " measures reliance on substitutable (mobility/plausibility)"
+                         " features at the threshold in use. The RF spreads weight onto"
+                         " the mobility block (see importances), so benign-looking"
+                         " mobility values flip its DoS windows at its default"
+                         " threshold. The recalls above are at each model's default"
+                         " threshold, which gives each model a different false-positive"
+                         " rate; at common validation-calibrated rates the ordering of"
+                         " the models depends on the rate (mimicry_common_fpr.csv).",
             "threshold_calibration": thr_facts,
         },
     }

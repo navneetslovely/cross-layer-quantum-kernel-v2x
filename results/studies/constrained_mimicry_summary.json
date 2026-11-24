@@ -7,7 +7,7 @@
     "published_attack": "scripts/mimicry_evasion.py::_candidates -- an INDEPENDENT benign donor window per attack window (rng.choice over benign TRAIN windows), per-window white-box best-of-K minimum. Copied here, not modified.",
     "constrained_attack": "one benign donor STREAM per attacker STREAM; attacker window k (t_end order) receives donor window k (t_end order); best-of-K over K candidate donor STREAMS, white-box per model.",
     "pool_matched_control": "same restricted donor pool as the constrained attack (streams of length >= m) but per-window independent donor WINDOWS drawn from the union of those streams' windows + per-window best-of-K -- isolates temporal coherence from the pool restriction. Control RNG seed 108 (kept off the main stream).",
-    "grouping": "`groups` = physical transmitter id (leakage-safe grouping used throughout the project); `t_end` orders windows within a stream, ties broken by row index.",
+    "grouping": "`groups` = physical transmitter id (the group key of the VeReMi NextGen configuration); `t_end` orders windows within a stream, ties broken by row index.",
     "donor_pool": "benign TRAIN windows (identical to the published attack), grouped into streams; feasible pool for an m-window attacker stream = benign streams of length >= m.",
     "selection_objectives": {
       "mean_score (PRIMARY)": "argmin_j mean over the stream's windows of the model score -- the group-level lift of the per-window score minimum",

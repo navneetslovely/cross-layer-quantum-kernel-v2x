@@ -8,5 +8,5 @@
   "crosslayer_beats_zz": true,
   "dos_resists_mimicry": true,
   "no_quantum_advantage": true,
-  "verdict": "DoS resists mimicry end-to-end: even at 1.5x stealthy flood, detection ROC >0.9 for strong models; cross-layer>>ZZ; no quantum advantage. Upgrades the feature-space evasion bound to a real co-simulated result."
+  "verdict": "A flood that mimics the benign rate stays detectable end to end: even at a 1.5x flood, detection ROC >0.9 for strong models; cross-layer>>ZZ; no quantum advantage. The run lowers the flood rate towards the benign rate in the co-simulation; it does not replay the feature-substitution attack of the mimicry study."
 }

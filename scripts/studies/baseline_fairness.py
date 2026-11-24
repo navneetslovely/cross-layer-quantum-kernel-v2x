@@ -24,19 +24,20 @@ WHAT THIS SCRIPT DOES (read-only w.r.t. src/, configs/, existing results)
    runs/dev_grid/features.parquet (identical loader to scripts/dev_multiseed.py):
    shared split / shared 8-dim PCA input / matched train subset identity (including
    the run_model-internal re-cap that the quantum branch applies) / what the
-   "(full N)" rows actually change (BOTH N and the input representation).
+   "(full N)" rows change (the sample count only; the input stays the eight PCA
+   coordinates).
 2. Three controlled comparisons:
    (i)  same-N (3,023) same-8-dim input  -> pulled from packetloss_results.csv p=0
         (+ 3-seed mean+-std context from results/dev_grid_multiseed/multiseed.csv);
-   (ii) same-N (3,023) full-19-raw-feature classical -> DOES NOT EXIST anywhere in
-        results/ (searched all CSVs for __full rows with n_train<10k on dev_grid;
-        only 15,048/15,008/15,002/15,005/8,959 = the full_cap rows exist), so it is
+   (ii) same-N (3,023) classical models on the 19 raw features -> not part of the
+        packet-loss run (its classical rows, matched and __full alike, use the eight
+        PCA coordinates), so it is
         RUN HERE: rbf_svm + random_forest + xgboost via the exact run_model classical
         path (build_baseline, seed 17, 5-fold stratified grid-CV, scoring
         average_precision) on the SAME 3,023-window train subset and the SAME
         26,392-window test split, 19 raw features standardised on train only;
    (iii) full-data classical scaling -> pulled from packetloss_results.csv p=0
-        (__full rows, n_train=15,048, 19 raw features).
+        (__full rows, n_train=15,048, the same eight PCA coordinates).
    A reconstruction check re-runs matched rbf_svm on the reconstructed 8-dim input and
    compares to the published row, validating the split/reducer/cap reconstruction.
 3. HYPERPARAMETER INVENTORY -> hyperparams.csv: every model in the paper, the
@@ -206,10 +207,9 @@ def main() -> None:
             "source": "results/packetloss_dev/packetloss_results.csv (p=0.0, published)"})
     for _, r in full_pub.iterrows():
         comp_rows.append({
-            "comparison": "iii_fullN_19feat", "model": r["model"].replace("__full", ""),
-            "n_train": 15048, "n_features": 19,
-            "input_repr": "19 raw window features (StandardScaler inside pipeline "
-                          "where the model uses one)",
+            "comparison": "iii_fullN_8dim", "model": r["model"].replace("__full", ""),
+            "n_train": 15048, "n_features": 8,
+            "input_repr": "per-block PCA 4+4, [0,pi]-scaled",
             "pr_auc": r["pr_auc"], "roc_auc": r["roc_auc"], "f1": r["f1"],
             "mcc": r["mcc"], "pr_auc_lo": np.nan, "pr_auc_hi": np.nan,
             "roc_auc_lo": np.nan, "roc_auc_hi": np.nan,
@@ -329,18 +329,22 @@ def main() -> None:
                       "src/qkv2x/features/reduce.py; src/qkv2x/experiments/"
                       "common.py:296-354"},
         {"fact": "who_sees_the_19_raw_features",
-         "answer": "ONLY the '(full N)' classical rows",
-         "evidence": "The __full variants fit on data.X (the 19 raw window features,"
-                     " scaled inside each model's own pipeline) with the train split"
-                     " capped at full_cap=15,000 -> 15,048 windows. The published"
-                     " Table-I '(full N)' rows therefore change BOTH the sample count"
-                     " (3,023 -> 15,048) AND the input representation (8-dim PCA ->"
-                     " 19 raw features) at once; baseline_fairness comparison (ii) disentangles"
-                     " this. The quantum models never see the 19 raw features (the"
-                     " 8 qubits encode the 8 reduced angles).",
-         "file_line": "src/qkv2x/experiments/common.py:356-365; "
-                      "src/qkv2x/experiments/packetloss.py:97-109; "
-                      "configs/experiments/packetloss.yaml::full_cap"},
+         "answer": "No published row; only comparison (ii) of this script",
+         "evidence": "The '(full N)' rows are produced by run_model(model, data, Xr, {tr:"
+                     " tr_full, ...}) with the plain model name, so they take the same classical"
+                     " branch as the matched rows and are fitted on Xr (the eight PCA"
+                     " coordinates), with the train split capped at full_cap=15,000 -> 15,048"
+                     " windows; `<model>__full` is only the row label. The published '(full N)'"
+                     " rows therefore change the sample count (3,023 -> 15,048) and nothing"
+                     " else. The `<model>_full` branch of run_model, which fits on data.X (the"
+                     " 19 raw window features), is not called by the packet-loss experiment."
+                     " Comparison (ii) of this script gives the classical models the 19 raw"
+                     " features at the matched sample count. The quantum models never see the 19"
+                     " raw features (the 8 qubits encode the 8 reduced angles).",
+         "file_line": "src/qkv2x/experiments/packetloss.py:97-109;"
+                      " src/qkv2x/experiments/common.py:346-354 (branch used), 356-365"
+                      " (raw-feature branch, not called);"
+                      " configs/experiments/packetloss.yaml::full_cap"},
         {"fact": "same_test_set_everywhere",
          "answer": "YES",
          "evidence": "Matched rows and __full rows are scored on the identical te"
@@ -529,8 +533,8 @@ def main() -> None:
                 "test": "identical 26,392-window test split",
                 "bootstrap": {"n_boot": N_BOOT, "seed": BOOT_SEED,
                               "grouped_by": "sender group"},
-                "preexisting": "none found anywhere in results/ (searched all CSVs "
-                               "for __full/matched rows with n_train<10k)",
+                "preexisting": "none: every classical row of the packet-loss run, matched"
+                               " and __full alike, is fitted on the eight PCA coordinates",
             },
             "seeds": {"split_and_cap": split_seed, "baselines": BASELINE_SEED,
                       "bootstrap": BOOT_SEED},
@@ -546,7 +550,7 @@ def main() -> None:
             "i_sameN_8dim_published": _rows("i_sameN_8dim"),
             "i_multiseed_context_dev_grid_multiseed": multiseed_ctx,
             "ii_sameN_19feat_computed_here": _rows("ii_sameN_19feat"),
-            "iii_fullN_19feat_published": _rows("iii_fullN_19feat"),
+            "iii_fullN_8dim_published": _rows("iii_fullN_8dim"),
         },
         "hyperparam_inventory_rows": int(len(hp_df)),
         "wall_time_s": round(time.time() - t0, 1),

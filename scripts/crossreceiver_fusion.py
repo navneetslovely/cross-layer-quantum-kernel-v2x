@@ -35,8 +35,8 @@ without pooling, so the only difference is the fusion.
 Held-out protocol (mirrors crossattack_dev)
 -------------------------------------------
 For target attack a in {replay, sybil}: TRAIN on benign + all OTHER attacks, TEST on
-benign + the held-out target a.  Leakage-safe: split grouped by physical transmitter
-(`data.groups`); for the fused rows the group is the modal physical transmitter of
+benign + the held-out target a.  The split is grouped by claimed sender identity
+(`data.groups`); for the fused rows the group is the modal sender group of
 the pooled windows.  Metrics: held-out recall (on the held-out attack rows), PR-AUC,
 ROC-AUC, with grouped bootstrap CIs.  Models: random_forest (always) + the cross-layer
 QSVM (capped train, O(N^2) Gram).
@@ -129,7 +129,7 @@ def build_fused(data, feat_names, blocks, time_bin_s: float):
             atk_vals = sub.loc[yvals == 1, "_attack"].to_numpy()
         else:
             atk_vals = sub["_attack"].to_numpy()
-        # modal attack / modal physical transmitter (leakage-safe split unit)
+        # modal attack / modal sender group (the split unit)
         rows_atk.append(pd.Series(atk_vals).mode().iloc[0])
         rows_grp.append(int(pd.Series(sub["_group"].to_numpy()).mode().iloc[0]))
         rows_aoi.append(float(sub["_aoi"].mean()))
