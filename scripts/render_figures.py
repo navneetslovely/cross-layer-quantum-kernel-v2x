@@ -1,8 +1,9 @@
 """Regenerate the data figures of the paper
 ("A Cross-Layer Quantum Kernel for Misbehaviour Detection in Vehicular Networks").
 
-Self-contained: reads ONLY the committed cache in ``full_paper_data/`` and writes the paper
-figures (vector PDF, title-free — the LaTeX ``\\caption`` carries the title) to ``figures/``.
+Self-contained: reads ONLY committed files (the cache in ``full_paper_data/`` and, for Fig. 4, the
+tables of the separability studies in ``results/studies/``) and writes the paper figures (vector PDF,
+title-free — the LaTeX ``\\caption`` carries the title) to ``figures/``.
 
 Colour-blind-safe Okabe-Ito palette, one fixed colour per model. constrained_layout keeps
 text non-overlapping even at 1/3 text-width (3-up placement is safe).
@@ -94,17 +95,26 @@ if df is not None:
                ncol=4, fontsize=FS_LEG, frameon=False, columnspacing=0.8, handlelength=1.2)
     save(fig, "frontier_roc_pr")
 
-# Fig. 4: separability ordering
-df = csv("frontier/frontier__controllability.csv")
-if df is not None:
-    fig, ax = plt.subplots(figsize=SIZE_SQ)
-    for (ds, sub), mk, col in zip(df.groupby("dataset"), ["o", "s", "^"], [C_CROSS, C_CLASS, C_CLASS2]):
-        ax.scatter(sub["D_full"], sub["Y_rocauc"], marker=mk, s=42, color=col, edgecolor="k", linewidth=0.5,
-                   label={"dev_grid": "dev_grid", "nextgen": "NextGen"}.get(ds, ds))
-    ax.set_xscale("log"); ax.set_xlabel(r"model-free divergence $D_{\mathrm{full}}$")
-    ax.set_ylabel(r"detectability $Y$ (ROC-AUC)")
-    ax.legend(title="dataset", loc="lower right")
-    save(fig, "frontier_detectability")
+# Fig. 4: separability ordering on the three V2X datasets. Divergence and detectability are the ones of the
+# reported correlation analysis (scripts/studies/divergence.py, correlations.py, veremi_separability.py):
+# energy distance over all features with sender-grouped cross-fitting, and best-over-models ROC-AUC.
+ST = REPO / "results" / "studies"
+tab, vd, vy = (pd.read_csv(ST / f) for f in ("correlations_attack_table.csv", "veremi_divergence.csv", "veremi_Y.csv"))
+tab = tab[tab.y_def == "best_over_models"].rename(columns={"D_energy_full": "D_full", "roc_auc": "Y_rocauc"})
+vd = vd[(vd.pool == "capped4000") & (vd.metric == "energy") & (vd.scope == "full")][["attack", "D"]]
+vy = vy[(vy.protocol == "pubsplit") & (vy.y_def == "best_over_models")][["attack", "roc_auc"]]
+ver = vd.merge(vy, on="attack").rename(columns={"D": "D_full", "roc_auc": "Y_rocauc"}).assign(dataset="veremi")
+cols = ["dataset", "attack", "D_full", "Y_rocauc"]
+df = pd.concat([tab[cols], ver[cols]], ignore_index=True)
+assert df.groupby("dataset").size().to_dict() == {"dev_grid": 9, "nextgen": 6, "veremi": 5}
+fig, ax = plt.subplots(figsize=SIZE_SQ)
+for (ds, sub), mk, col in zip(df.groupby("dataset"), ["o", "s", "^"], [C_CROSS, C_CLASS, C_CLASS2]):
+    ax.scatter(sub["D_full"], sub["Y_rocauc"], marker=mk, s=42, color=col, edgecolor="k", linewidth=0.5,
+               label={"dev_grid": "dev_grid", "nextgen": "NextGen", "veremi": "VeReMi"}[ds])
+ax.set_xscale("log"); ax.set_xlabel(r"classifier-independent $D_{\mathrm{full}}$")
+ax.set_ylabel(r"detectability $Y$ (ROC-AUC)")
+ax.legend(title="dataset", loc="lower right")
+save(fig, "frontier_detectability")
 
 print(f"[done] wrote {len(made)} paper figures -> {OUT}")
 for m in sorted(made): print("  ", m)

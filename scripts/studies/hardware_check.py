@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""hardware_check — QPU stage 1 of the (): analysis of the 50-window
-hardware execution check on ibm_marrakesh (pinned layout, 1,024 shots).
+"""hardware_check -- analysis of the 50-window hardware execution check on
+ibm_marrakesh (pinned layout, 1,024 shots).
 
 Inputs: results/dev_grid_multiseed/ibm_hardware/devgrid_hw_ibm_marrakesh_s7_n50_trgram_*.json
 (Run A: 50x12 test block + 12x12 training Gram; Run B: repeat on the same windows, train Gram
@@ -9,6 +9,9 @@ entries; paired hardware-vs-statevector ROC-AUC on identical windows (DeLong pai
 grouped bootstrap over transmitters); run-to-run agreement; the hardware-only scoring chain
 (SVM refit on the measured training Gram). Also folds in the three earlier 10-window runs and
 the NextGen correlations for the pooled statements used in the paper.
+
+Decision scores are rounded to 10 decimals before any ranking statistic (see stable()), so that
+windows with mathematically equal scores are tied on every machine.
 
 Outputs: results/studies/hardware_check_summary.json, hardware_check_runs.csv.
 """
@@ -27,6 +30,17 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 HW = REPO / "results" / "dev_grid_multiseed" / "ibm_hardware"
 OUT = REPO / "results" / "studies"
+
+
+def stable(s, decimals=10):
+    """Decision scores with floating-point noise removed.
+
+    The 12-support-vector surrogate has every dual coefficient at the bound C, so a score on a measured
+    kernel block is C times a sum of multiples of 1/shots plus the intercept, and several windows have
+    mathematically equal scores. Left alone, last-bit rounding breaks these ties differently on different
+    machines and moves the ROC-AUC in the third decimal. Distinct scores differ by about 1e-4, so rounding
+    to 10 decimals keeps every real difference and makes the ties exact."""
+    return np.round(np.asarray(s, dtype=float), decimals)
 
 
 # ---------- DeLong paired test (Sun & Xu 2014 fast implementation) ----------
@@ -89,7 +103,7 @@ def main():
     t0 = time.time()
     files = sorted(glob.glob(str(HW / "devgrid_hw_ibm_marrakesh_s7_n50*_*.json")))
     if not files:
-        sys.exit("no stage-1 run files found")
+        sys.exit("no run files of the 50-window block found")
     from scipy.stats import pearsonr
     from sklearn.metrics import roc_auc_score
     from qkv2x.models.qsvm import QuantumKernelSVM
@@ -104,7 +118,7 @@ def main():
         te_idx = np.asarray(d["test_idx"]); g = groups_all[te_idx]
         K_tr_sim = np.asarray(d["K_tr_sim"])
         svm = QuantumKernelSVM(C_grid=[0.1, 1.0, 10.0, 100.0], cv_folds=3); svm.fit(K_tr_sim, y_tr)
-        s_hw, s_sim = svm.decision_function(K_hw), svm.decision_function(K_sim)
+        s_hw, s_sim = stable(svm.decision_function(K_hw)), stable(svm.decision_function(K_sim))
         hw, sim = K_hw.ravel(), K_sim.ravel()
         r = float(pearsonr(hw, sim)[0]); a, b = np.polyfit(sim, hw, 1)
         dl = delong_paired(y_te, s_hw, s_sim); gb = grouped_paired_bootstrap(y_te, s_hw, s_sim, g)
@@ -119,7 +133,7 @@ def main():
             iu = np.triu_indices(len(K_tr_hw), 1)
             row["train_gram_r"] = float(pearsonr(K_tr_hw[iu], K_tr_sim[iu])[0])
             svm_hw = QuantumKernelSVM(C_grid=[0.1, 1.0, 10.0, 100.0], cv_folds=3); svm_hw.fit(psd_clip(K_tr_hw), y_tr)
-            row["roc_hw_chain"] = float(roc_auc_score(y_te, svm_hw.decision_function(K_hw)))
+            row["roc_hw_chain"] = float(roc_auc_score(y_te, stable(svm_hw.decision_function(K_hw))))
             row["hw_chain_C"] = svm_hw.best_C_
         runs.append(row); per[Path(f).name] = {"s_hw": s_hw, "s_sim": s_sim, "y": y_te, "g": g, "K_hw": K_hw, "K_sim": K_sim, "te_idx": te_idx}
     rdf = pd.DataFrame(runs); rdf.to_csv(OUT / "hardware_check_runs.csv", index=False)
@@ -139,7 +153,7 @@ def main():
             summ["run_to_run_kernel_r"] = float(pearsonr(per[keys[0]]["K_hw"].ravel(), per[keys[1]]["K_hw"].ravel())[0])
             summ["run_to_run_score_r"] = float(pearsonr(per[keys[0]]["s_hw"], per[keys[1]]["s_hw"])[0])
             # mean-of-runs hardware scores vs simulation (paired)
-            s_mean = np.mean([per[k]["s_hw"] for k in keys], axis=0)
+            s_mean = stable(np.mean([per[k]["s_hw"] for k in keys], axis=0))
             summ["mean_of_runs_vs_sim"] = {**delong_paired(per[keys[0]]["y"], s_mean, per[keys[0]]["s_sim"]),
                                            "grouped_bootstrap": grouped_paired_bootstrap(per[keys[0]]["y"], s_mean, per[keys[0]]["s_sim"], per[keys[0]]["g"])}
     # fold in the earlier 10-window dev_grid runs and the NextGen correlations
@@ -162,6 +176,7 @@ def main():
                         "account": "redacted", "n_test": 50, "n_train": 12, "train_gram": "upper triangle, 66 circuits (Run A)",
                         "surrogate_note": "12-window support set refit; the main detector (888 SVs) is not scored on hardware",
                         "paired_tests": "DeLong (Sun & Xu 2014) and grouped bootstrap over transmitter groups (B=2000)",
+                        "scores": "decision scores rounded to 10 decimals, so mathematically tied windows are tied on every machine",
                         "interpreter": sys.executable, "runtime_s": time.time() - t0}
     (OUT / "hardware_check_summary.json").write_text(json.dumps(summ, indent=1, default=float))
     print(rdf.round(4).to_string(index=False)); print(json.dumps({k: v for k, v in summ.items() if k not in ("runs",)}, indent=1, default=float)[:3000])

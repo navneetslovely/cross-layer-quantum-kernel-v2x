@@ -1,0 +1,240 @@
+{
+ "dataset": "dev_grid",
+ "backend": "ibm_marrakesh",
+ "seed": 7,
+ "block": "subset",
+ "shots": 1024,
+ "initial_layout": [
+  33,
+  34,
+  35,
+  39,
+  51,
+  52,
+  53,
+  58
+ ],
+ "optimization_level": 3,
+ "seed_transpiler": 7,
+ "qpu_seconds": 10.0,
+ "n_circuits": 24,
+ "submitted_utc": "2026-11-24T03:59:19.074086+00:00",
+ "circuits": [
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 0,
+   "test_idx": 20364,
+   "support_idx": 436,
+   "y_test": 0,
+   "p0": 0.0869140625
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 0,
+   "test_idx": 20364,
+   "support_idx": 436,
+   "y_test": 0,
+   "p0": 0.0517578125
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 1,
+   "test_idx": 20364,
+   "support_idx": 11666,
+   "y_test": 0,
+   "p0": 0.0771484375
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 1,
+   "test_idx": 20364,
+   "support_idx": 11666,
+   "y_test": 0,
+   "p0": 0.0595703125
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 2,
+   "test_idx": 20364,
+   "support_idx": 45850,
+   "y_test": 0,
+   "p0": 0.1171875
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 2,
+   "test_idx": 20364,
+   "support_idx": 45850,
+   "y_test": 0,
+   "p0": 0.05859375
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 3,
+   "test_idx": 20364,
+   "support_idx": 55584,
+   "y_test": 0,
+   "p0": 0.013671875
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 3,
+   "test_idx": 20364,
+   "support_idx": 55584,
+   "y_test": 0,
+   "p0": 0.0185546875
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 4,
+   "test_idx": 20364,
+   "support_idx": 60552,
+   "y_test": 0,
+   "p0": 0.1240234375
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 4,
+   "test_idx": 20364,
+   "support_idx": 60552,
+   "y_test": 0,
+   "p0": 0.0380859375
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 5,
+   "test_idx": 20364,
+   "support_idx": 65342,
+   "y_test": 0,
+   "p0": 0.0185546875
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 5,
+   "test_idx": 20364,
+   "support_idx": 65342,
+   "y_test": 0,
+   "p0": 0.0166015625
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 6,
+   "test_idx": 20364,
+   "support_idx": 72255,
+   "y_test": 0,
+   "p0": 0.0546875
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 6,
+   "test_idx": 20364,
+   "support_idx": 72255,
+   "y_test": 0,
+   "p0": 0.0498046875
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 7,
+   "test_idx": 20364,
+   "support_idx": 72995,
+   "y_test": 0,
+   "p0": 0.1005859375
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 7,
+   "test_idx": 20364,
+   "support_idx": 72995,
+   "y_test": 0,
+   "p0": 0.048828125
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 8,
+   "test_idx": 20364,
+   "support_idx": 78145,
+   "y_test": 0,
+   "p0": 0.125
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 8,
+   "test_idx": 20364,
+   "support_idx": 78145,
+   "y_test": 0,
+   "p0": 0.0634765625
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 9,
+   "test_idx": 20364,
+   "support_idx": 81927,
+   "y_test": 0,
+   "p0": 0.103515625
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 9,
+   "test_idx": 20364,
+   "support_idx": 81927,
+   "y_test": 0,
+   "p0": 0.07421875
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 10,
+   "test_idx": 20364,
+   "support_idx": 82910,
+   "y_test": 0,
+   "p0": 0.0166015625
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 10,
+   "test_idx": 20364,
+   "support_idx": 82910,
+   "y_test": 0,
+   "p0": 0.0126953125
+  },
+  {
+   "design": "bipartite",
+   "test_pos": 8,
+   "support_pos": 11,
+   "test_idx": 20364,
+   "support_idx": 86197,
+   "y_test": 0,
+   "p0": 0.0166015625
+  },
+  {
+   "design": "all_pairs",
+   "test_pos": 8,
+   "support_pos": 11,
+   "test_idx": 20364,
+   "support_idx": 86197,
+   "y_test": 0,
+   "p0": 0.015625
+  }
+ ]
+}

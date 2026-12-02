@@ -109,8 +109,8 @@ Put the two paths into `env.sh`, then:
 
 ```bash
 source env.sh
-python -m qkv2x.cli cosim    --config configs/sim/dev_grid.yaml   # SUMO + ns-3 -> runs/dev_grid/
-python -m qkv2x.cli features --config configs/sim/dev_grid.yaml   # -> windowed cross-layer features
+python -m qkv2x.cli cosim    --config configs/sim/dev_grid.yaml                       # SUMO + ns-3 -> runs/dev_grid/
+python -m qkv2x.cli features --runs runs/dev_grid --config configs/features.yaml      # -> runs/dev_grid/features.parquet
 ```
 
 The attack-magnitude, Sybil transmit-power, flooding and end-to-end DoS-mimicry variants use
@@ -134,7 +134,7 @@ python scripts/dev_multiseed.py --group-key vehicle   # same protocol, splits gr
 python scripts/multiseed_baselines.py     # NextGen secondary baselines over three seeds
 python scripts/feature_ablation.py        # mobility-only / network-only blocks (Table IV)
 python scripts/controllability_tags.py    # controllable vs non-controllable feature tags
-python scripts/controllability.py         # D_full and Y per attack family (Fig. 4)
+python scripts/controllability.py         # first per-attack estimate of D_full and Y (Fig. 4 uses scripts/studies/, Sec. 5)
 python scripts/separability_grouped.py    # sender-grouped divergence
 python scripts/magnitude_axis.py          # magnitude monotonicity over three attack families
 python scripts/crossreceiver_fusion.py    # cross-receiver fusion
@@ -169,12 +169,17 @@ quoted in the paper, plus the data CSVs.
 | `kta_equivalence.py`, `baseline_fairness.py`, `tuning_budget.py`, `param_sensitivity.py` | centred alignment, hyperparameter inventory, tuning budgets, one-at-a-time parameter sensitivity | Sec. IV-C, VII-A | `kta_equivalence*`, `baseline_fairness*`, `baseline_comparisons.csv`, `hyperparams.csv`, `tuning_budget*`, `param_sensitivity*`, `pca_variance.csv` |
 | `threshold_protocol.py` | validation-selected thresholds | Sec. VII-A | `threshold_protocol_summary.json`, `thresholds.csv` |
 | `inference_latency.py` | per-window inference cost | Sec. VII-B | `inference_latency.json` |
+| `landmark_sweep.py` | accuracy of the trained kernel with a Nystrom approximation on 8 to 1,024 landmark windows (one circuit per landmark and window on hardware), three splits, ten landmark draws each | Sec. VII-B | `landmark_sweep*` |
+| `power_compensation.py` | an attacker that adjusts its transmit power to hide a false position from one receiver, emulated on the recorded receptions: residual at the target and at the other receivers, and a multi-receiver statistic that a common power offset cannot change | Sec. III | `power_compensation*` |
 | `can_seeds.py`, `fig_crossdataset.py` | CAN transfer over three seeds; Fig. 3 | Sec. VII-C, Fig. 3 | `can_seeds*`, `can_seeds/` |
 | `label_rule_sensitivity.py`, `packetloss_retention.py`, `fixed_span_loss.py` | label rule, packet-loss retention, fixed one-second spans | Sec. VII-F | `label_rule*`, `packetloss_*`, `fixed_span_*` |
 | `ensemble_fpr.py` | matched-FPR detector ensembles | Sec. VII-G | `ensemble_fpr*` |
 | `mimicry_kernel_control.py` | RBF-SVM on the same inputs under mimicry; all models at each model's default threshold and at common false-positive rates calibrated on validation data | Sec. VIII-A | `mimicry_control*`, `mimicry_common_fpr.csv` |
 | `mimicry_ksweep.py`, `mimicry_ci.py`, `constrained_mimicry.py` | mimicry candidate budget (Sec. VIII-A); grouped intervals and a temporally constrained attacker (supporting analyses) | Sec. VIII-A | `mimicry_ksweep.csv`, `mimicry_dos_by_k.csv`, `mimicry_ci*`, `mimicry_summary.json`, `constrained_mimicry*` |
 | `hardware_check.py`, `hardware_intervals.py` | 50-window hardware execution check, per-run intervals | Sec. VIII-B | `hardware_*` |
+| `gate_count.py` | two-qubit gate count and depth of the fidelity circuits after compilation for ibm_marrakesh, bipartite against all-pairs map (offline device snapshot, no QPU or account needed); pinned and default layout, ten transpiler seeds | Sec. VII-A, VIII-B | `gate_count*` |
+| `hardware_topology.py` | the bipartite and the all-pairs map measured in the same device job with their circuits alternating: kernel agreement and contraction of each map, their difference with a bootstrap over test windows, surrogate ROC-AUC; the three runs of the bipartite 50-window block together; replicate jobs on 12 of the windows | Sec. VII-A, VIII-B | `hardware_topology*` |
+| `hardware_landmark.py` | a landmark detector trained on the full training set of split 7 (8 landmark windows, one circuit per landmark and window; landmarks and weights fixed before the job) scored with the kernel entries of a fourth device job on the 50 windows of the hardware block: kernel agreement, ROC-AUC against the exact scores with the DeLong test and the sender-grouped bootstrap; the same construction with the 12 support windows as landmarks, scored on the three earlier runs (exploratory, no QPU time) | Sec. VII-B, VIII-B | `hardware_landmark*` |
 | `gram_inputs_prep.py` + `../gpu_engine/gram_gpu.py` | Gram batches for the ablation and label-rule studies | Sec. VII-E, VII-F | inputs of `entanglement_ablation.py`, `label_rule_sensitivity.py` |
 
 `results/trained_parameters/` holds the trained angles (`w`, `u`, `gamma`, one row per re-uploading
@@ -191,21 +196,21 @@ default initialisation behind the reported results.
 |---|---|---|
 | Fig. 2 (ROC/PR: (a) `dev_grid` matched N, (b) VeReMi NextGen) | `full_paper_data/roc_pr/` | `roc_pr_curves.py` -> `render_figures.py` |
 | Fig. 3 (CAN datasets) | `results/studies/can_seeds_per_dataset.csv`, `full_paper_data/frontier/veremi__veremi_binary_results.csv` | `studies/can_seeds.py` -> `studies/fig_crossdataset.py` |
-| Fig. 4 (separability ordering) | `full_paper_data/frontier/frontier__controllability.csv` | `controllability.py` -> `render_figures.py` |
+| Fig. 4 (separability ordering, three datasets) | `results/studies/correlations_attack_table.csv`, `veremi_divergence.csv`, `veremi_Y.csv` | `studies/divergence.py`, `studies/correlations.py`, `studies/veremi_separability.py` -> `render_figures.py` |
 | Table II (simulation parameters) | — | `configs/sim/dev_grid.yaml` |
 | Table III (main detection) | `full_paper_data/frontier/packetloss_dev__packetloss_results.csv` (`packet_loss == 0`), `packetloss_dev__significance.csv` | `configs/experiments/packetloss.yaml` |
 | Table IV (attribution) | `full_paper_data/frontier/feature_ablation__*.csv`, `results/studies/{entanglement_ablation,kta_restarts,domain_kernel}*` | Section 5 |
 | Table V (three splits) | `results/studies/three_splits*`, `kta_restarts*` | `dev_multiseed.py`, `studies/three_splits.py` |
 | Sec. VI (vehicles shared across the sender-grouped split), Sec. VII-A (splits grouped by physical vehicle) | `results/studies/vehicle_split_{audit.json,per_seed.csv,summary.csv,significance.csv}` | `dev_multiseed.py --group-key vehicle` |
-| Sec. III (physical-layer attacks, Sybil transmit power) | `full_paper_data/frontier/sybil_ablation__ablation_results.csv` | `configs/experiments/sybil_ablation.yaml` |
-| Sec. VII-B (scalability, cost) | `results/nystrom_scale/`, `results/qubit_scaling/`, `results/studies/inference_latency.json` | `nystrom_scale.py`, `qubit_scaling.py`, `studies/inference_latency.py` |
+| Sec. III (physical-layer attacks, Sybil transmit power, transmit-power compensation) | `full_paper_data/frontier/sybil_ablation__ablation_results.csv`, `results/studies/power_compensation_summary.json` | `configs/experiments/sybil_ablation.yaml`, `studies/power_compensation.py` |
+| Sec. VII-B (scalability, cost) | `results/nystrom_scale/`, `results/qubit_scaling/`, `results/studies/inference_latency.json`, `results/studies/landmark_sweep_summary.json` | `nystrom_scale.py`, `qubit_scaling.py`, `studies/inference_latency.py`, `studies/landmark_sweep.py` |
 | Sec. VII-C (CAN) | `results/studies/can_seeds*` | `road_ids.py`, `can_ids.py`, `studies/can_seeds.py` |
 | Sec. VII-D (separability, external V2X data) | `full_paper_data/frontier/{frontier__*,frontier_grouped.json,crossattack_dev__*,veremi__*}`, `full_paper_data/veremi_nextgen/`, `full_paper_data/frontier/nextgen_multiseed__*`, `results/studies/` (Section 5) | Sections 4.2 and 5 |
 | Sec. VII-F (label rule, packet loss, attack magnitude) | `full_paper_data/frontier/{packetloss_dev__*,intensity_*,magnitude_axis.json}`, `results/studies/{label_rule,packetloss_*,fixed_span_*}*` | Sections 4.2 and 5 |
 | Sec. VII-G (operating points) | `results/studies/ensemble_fpr*`, `full_paper_data/frontier/crossreceiver__fusion_results.csv` | `studies/ensemble_fpr.py`, `crossreceiver_fusion.py` |
 | Table II flooding / DoS rows | `full_paper_data/frontier/flooding__*.csv` | `configs/sim/dev_grid_flooding.yaml` |
 | Sec. VIII-A (adaptive mimicry; default thresholds and common false-positive rates, with the RBF-SVM control) | `results/studies/{mimicry_control.csv,mimicry_common_fpr.csv,mimicry_control_summary.json}`, `full_paper_data/frontier/{evasion_results.csv,headline.json}`, `results/studies/mimicry_ksweep.csv` | `mimicry_evasion.py`, `studies/mimicry_kernel_control.py`, Section 5 |
-| Sec. VIII-B (hardware) | `results/dev_grid_multiseed/ibm_hardware/`, `results/veremi_nextgen/ibm_hardware/`, `results/studies/hardware_*` | `ibm_devgrid_kernel.py`, Section 5 |
+| Sec. VIII-B (hardware) | `results/dev_grid_multiseed/ibm_hardware/`, `results/veremi_nextgen/ibm_hardware/`, `results/studies/hardware_*` (`hardware_topology_summary.json`: the three runs of the 50-window block and the two maps in the same job), `results/studies/gate_count_summary.json` (compiled gate counts of both maps), `results/studies/hardware_landmark_summary.json` (the landmark detector of the fourth run; plan file `hardware_landmark_plan.json`) | `ibm_devgrid_kernel.py`, `ibm_topology_kernel.py`, `studies/gate_count.py`, `studies/hardware_topology.py`, `studies/hardware_landmark.py`, Section 5 |
 
 `full_paper_data/sequences/` holds the labelled, windowed model inputs (see `MANIFEST.json`):
 `dev_grid_sequences.csv.gz` (90,553 windows, 19 cross-layer features), `veremi_nextgen_sequences.csv`
@@ -229,7 +234,17 @@ the exact statevector reference), so the hardware statistics recompute without a
 ```bash
 python scripts/studies/hardware_check.py      # needs the dev_grid feature table (Section 4.1) for the sender groups
 python scripts/studies/hardware_intervals.py
+python scripts/studies/hardware_topology.py   # both maps in the same job; the three runs of the 50-window block
+python scripts/studies/gate_count.py          # compiled gate counts of both maps (offline device snapshot)
+python scripts/studies/hardware_landmark.py   # landmark detector trained on the full training set, on its measured block
 ```
+
+The last three also need `results/dev_grid_multiseed/checkpoints/reduced_s7.npz`, which `scripts/dev_multiseed.py`
+writes (Section 4.2).
+
+The surrogate detector scored on a measured block has every support vector at the bound, so several windows
+have mathematically equal scores. `hardware_check.py`, `hardware_topology.py` and `hardware_landmark.py` round the
+scores to 10 decimals before computing ROC-AUC, which makes these ties exact and the values identical on every machine.
 
 To re-measure on hardware you need **your own** IBM Quantum account. Provide the token as an
 environment variable (or save it once with `QiskitRuntimeService.save_account(...)`):
@@ -238,7 +253,18 @@ environment variable (or save it once with `QiskitRuntimeService.save_account(..
 export QISKIT_IBM_TOKEN="<YOUR_IBM_QUANTUM_TOKEN>"
 export QISKIT_IBM_INSTANCE="<YOUR_INSTANCE_CRN>"      # optional
 python scripts/ibm_devgrid_kernel.py --backend <your_backend> --n-test 50 --include-train-gram --confirm
+python scripts/ibm_topology_kernel.py --block paired --backend <your_backend> --confirm    # both maps, 1,200 circuits
+python scripts/ibm_topology_kernel.py --block landmark --backend <your_backend> --confirm  # landmark detector, 400 circuits
+python scripts/ibm_topology_kernel.py --fetch <JOB_ID>
 ```
+
+`ibm_topology_kernel.py` prints the plan and a cost estimate without `--confirm` (the paired block used 368 QPU
+seconds on `ibm_marrakesh`, the landmark block 123). Its offline path, `--block smoke --backend fake`, runs the same
+code on the device snapshot with its noise model and needs no account; it requires `pip install qiskit-aer==0.17.2`.
+
+The landmark block reads its landmark windows from `results/studies/hardware_landmark_plan.json`, the detector that
+was fixed before the job. The result file stores the MD5 of that file, and `hardware_landmark.py` rebuilds the
+detector and compares it with the plan before scoring.
 
 The paper used `ibm_marrakesh` (Heron r2) with a pinned 8-qubit placement at 1,024 shots. Results are
 written to `results/dev_grid_multiseed/ibm_hardware/`.

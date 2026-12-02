@@ -1,0 +1,102 @@
+{
+ "device": "offline snapshot of ibm_marrakesh (qiskit_ibm_runtime.fake_provider.FakeMarrakesh); no QPU, no account",
+ "settings": {
+  "optimization_level": 3,
+  "seed_transpiler": 7,
+  "pinned_layout": [
+   33,
+   34,
+   35,
+   39,
+   51,
+   52,
+   53,
+   58
+  ]
+ },
+ "versions": {
+  "qiskit": "2.4.2",
+  "qiskit_ibm_runtime": "0.47.0"
+ },
+ "check_exact_kernel_vs_hardware_run_max_abs_diff": 3.8678747167564254e-05,
+ "summary": [
+  {
+   "layout": "default",
+   "design": "all_pairs",
+   "n_circuits": 60,
+   "logical_rzz": 112,
+   "twoq_min": 496,
+   "twoq_median": 496.0,
+   "twoq_max": 496,
+   "twoq_depth_median": 318.0,
+   "twoq_depth_max": 318,
+   "depth_median": 937.0
+  },
+  {
+   "layout": "default",
+   "design": "bipartite",
+   "n_circuits": 60,
+   "logical_rzz": 64,
+   "twoq_min": 284,
+   "twoq_median": 284.0,
+   "twoq_max": 298,
+   "twoq_depth_median": 177.0,
+   "twoq_depth_max": 193,
+   "depth_median": 538.0
+  },
+  {
+   "layout": "pinned",
+   "design": "all_pairs",
+   "n_circuits": 600,
+   "logical_rzz": 112,
+   "twoq_min": 547,
+   "twoq_median": 547.0,
+   "twoq_max": 559,
+   "twoq_depth_median": 276.0,
+   "twoq_depth_max": 309,
+   "depth_median": 849.0
+  },
+  {
+   "layout": "pinned",
+   "design": "bipartite",
+   "n_circuits": 600,
+   "logical_rzz": 64,
+   "twoq_min": 336,
+   "twoq_median": 374.0,
+   "twoq_max": 374,
+   "twoq_depth_median": 206.0,
+   "twoq_depth_max": 208,
+   "depth_median": 625.0
+  }
+ ],
+ "pinned_layout": {
+  "twoq_gates_bipartite": 374.0,
+  "twoq_gates_all_pairs": 547.0,
+  "fewer_twoq_gates_pct": 31.6,
+  "twoq_depth_bipartite": 206.0,
+  "twoq_depth_all_pairs": 276.0,
+  "lower_twoq_depth_pct": 25.4
+ },
+ "default_layout": {
+  "twoq_gates_bipartite": 284.0,
+  "twoq_gates_all_pairs": 496.0,
+  "fewer_twoq_gates_pct": 42.7,
+  "twoq_depth_bipartite": 177.0,
+  "twoq_depth_all_pairs": 318.0,
+  "lower_twoq_depth_pct": 44.3
+ },
+ "ten_transpiler_seeds_pinned": {
+  "twoq_gates_bipartite_range": [
+   347.0,
+   380.0
+  ],
+  "twoq_gates_all_pairs_range": [
+   523.0,
+   557.0
+  ],
+  "fewer_twoq_gates_pct_range": [
+   29.5,
+   36.7
+  ]
+ }
+}

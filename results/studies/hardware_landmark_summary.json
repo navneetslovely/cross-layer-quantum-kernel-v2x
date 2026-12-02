@@ -1,0 +1,355 @@
+{
+ "what": "landmark detectors trained on the full training set of split 7, scored with kernel entries measured on hardware",
+ "protocol": {
+  "training_windows": 3023,
+  "test_windows_hardware": 50,
+  "test_windows_simulation": 6000,
+  "map": "trained bipartite map (bipartite_split7_restart0, best_batch)",
+  "ridge": 1e-10,
+  "landmark_rule": "np.random.default_rng(100000*seed + 100*l + draw).choice(n_train, l, replace=False), sorted",
+  "initial_layout": [
+   33,
+   34,
+   35,
+   39,
+   51,
+   52,
+   53,
+   58
+  ],
+  "optimization_level": 3,
+  "seed_transpiler": 7,
+  "error_mitigation": "none",
+  "tests": "DeLong paired test; sender-grouped bootstrap (B=2000), hardware against exact scores on the same windows",
+  "scores": "decision scores rounded to 10 decimals, so mathematically tied windows are tied on every machine"
+ },
+ "plan": {
+  "file": "hardware_landmark_plan.json",
+  "md5": "47c612ba0158741f651954eda2228c32",
+  "fixed_utc": "2026-11-30T03:45:20.912457+00:00",
+  "landmarks": 8,
+  "draw": 0,
+  "landmark_idx": [
+   1274,
+   11766,
+   39919,
+   43555,
+   61493,
+   77121,
+   80596,
+   81891
+  ],
+  "landmark_labels": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ "checks": {
+  "simulator_vs_qiskit_circuits_max_abs_diff": 1.8041124150158794e-15,
+  "n_train": 3023,
+  "n_test": 6000,
+  "block_windows_in_held_out_split": true,
+  "block_shares_no_sender_group_with_training": true,
+  "block_windows_in_the_6000_test_windows": 14,
+  "support_windows_in_training_split": 12,
+  "support_windows_in_capped_training_set": 1,
+  "max_abs_diff_vs_exact_block_of_the_earlier_runs": 3.867874716545483e-05,
+  "max_abs_diff_vs_dense_gram_checkpoint": 0.00014223472641100576,
+  "rebuilt_vs_plan": {
+   "exact_block_max_abs_diff": 0.0,
+   "weights_max_abs_diff": 0.0,
+   "exact_scores_max_abs_diff": 0.0,
+   "same_C": true
+  }
+ },
+ "dense_detector_simulation": {
+  "C": 0.1,
+  "n_support": 888,
+  "roc_6000": 0.9254345993962794,
+  "pr_6000": 0.8750158637987592,
+  "roc_block": 0.936,
+  "roc_6000_of_dev_multiseed": 0.9254389652792645
+ },
+ "landmark_detector": {
+  "C": 0.1,
+  "n_support": 945,
+  "beta_norm": 3.401487899194409,
+  "roc_6000": 0.9131294390519503,
+  "pr_6000": 0.814437224374052,
+  "roc_block": 0.8976,
+  "roc_6000_fraction_of_dense": 0.986703371202723,
+  "circuits_per_window": 8,
+  "runs": [
+   {
+    "file": "landmark_hw_ibm_marrakesh_s7_1796010395.json",
+    "backend": "ibm_marrakesh",
+    "shots": 1024,
+    "n_circuits": 400,
+    "qpu_seconds": 123.0,
+    "submitted_utc": "2026-11-30T03:46:35.107937+00:00",
+    "initial_layout": [
+     33,
+     34,
+     35,
+     39,
+     51,
+     52,
+     53,
+     58
+    ],
+    "n_entries": 400,
+    "pearson_r": 0.9597080236640463,
+    "slope": 0.15532115322179443,
+    "intercept": 0.022644540466615567,
+    "residual_sd": 0.01458935846489145,
+    "roc_hw": 0.8655999999999999,
+    "roc_exact": 0.8976,
+    "delta": -0.03200000000000003,
+    "delong_p": 0.10247043485974937,
+    "boot_lo": -0.0761311755094194,
+    "boot_hi": 0.0041734467455620755,
+    "boot_p": 0.09,
+    "other_ridge_values": {
+     "0.001": {
+      "roc_hw": 0.8496,
+      "roc_exact": 0.8976,
+      "delta": -0.04799999999999982,
+      "delong_p": 0.10670137321371935,
+      "boot_lo": -0.12207357859531776,
+      "boot_hi": 0.0016443879994526382,
+      "boot_p": 0.061
+     },
+     "0.01": {
+      "roc_hw": 0.8655999999999999,
+      "roc_exact": 0.8976,
+      "delta": -0.03200000000000003,
+      "delong_p": 0.10247043485974937,
+      "boot_lo": -0.0761311755094194,
+      "boot_hi": 0.0041734467455620755,
+      "boot_p": 0.09
+     },
+     "0.1": {
+      "roc_hw": 0.8512,
+      "roc_exact": 0.8976,
+      "delta": -0.0464,
+      "delong_p": 0.12261770508179123,
+      "boot_lo": -0.11785465492362046,
+      "boot_hi": 0.006577551997810559,
+      "boot_p": 0.092
+     }
+    },
+    "calibration_at_submission": {
+     "qubits": {
+      "33": {
+       "t1_us": 134.6,
+       "t2_us": 134.6,
+       "readout_error": 0.0113525390625
+      },
+      "34": {
+       "t1_us": 185.3,
+       "t2_us": 140.7,
+       "readout_error": 0.004638671875
+      },
+      "35": {
+       "t1_us": 164.6,
+       "t2_us": 300.3,
+       "readout_error": 0.0186767578125
+      },
+      "39": {
+       "t1_us": 153.1,
+       "t2_us": 72.4,
+       "readout_error": 0.3536376953125
+      },
+      "51": {
+       "t1_us": 179.3,
+       "t2_us": 278.9,
+       "readout_error": 0.04638671875
+      },
+      "52": {
+       "t1_us": 146.5,
+       "t2_us": 41.7,
+       "readout_error": 0.0133056640625
+      },
+      "53": {
+       "t1_us": 281.8,
+       "t2_us": 334.1,
+       "readout_error": 0.0126953125
+      },
+      "58": {
+       "t1_us": 172.3,
+       "t2_us": 74.0,
+       "readout_error": 0.0147705078125
+      }
+     },
+     "cz": {
+      "33-34": 0.0016824836439416901,
+      "33-39": 0.002092826813107712,
+      "34-33": 0.0016824836439416901,
+      "34-35": 0.0016143398968599398,
+      "35-34": 0.0016143398968599398,
+      "39-33": 0.002092826813107712,
+      "39-53": 0.0020129916559380734,
+      "51-52": 0.00541215147610391,
+      "51-58": 0.0031166348670196853,
+      "52-51": 0.00541215147610391,
+      "52-53": 0.0030455295254920856,
+      "53-39": 0.0020129916559380734,
+      "53-52": 0.0030455295254920856,
+      "58-51": 0.0031166348670196853
+     }
+    }
+   }
+  ],
+  "run_averaged": null,
+  "emulated_before_the_job": {
+   "devgrid_hw_ibm_marrakesh_s7_n50_1792281558.json": {
+    "mean": 0.8867392,
+    "p05": 0.8496,
+    "p95": 0.9216
+   },
+   "devgrid_hw_ibm_marrakesh_s7_n50_trgram_1792280663.json": {
+    "mean": 0.8853616,
+    "p05": 0.8464,
+    "p95": 0.9232
+   },
+   "topology_hw_ibm_marrakesh_s7_paired_1795492846.json": {
+    "mean": 0.8892064000000001,
+    "p05": 0.856,
+    "p95": 0.9216
+   }
+  }
+ },
+ "support_windows_as_landmarks": {
+  "note": "exploratory: these landmarks were not drawn by the rule of the plan; no QPU time",
+  "n_landmarks": 12,
+  "landmark_idx": [
+   436,
+   11666,
+   45850,
+   55584,
+   60552,
+   65342,
+   72255,
+   72995,
+   78145,
+   81927,
+   82910,
+   86197
+  ],
+  "C": 100.0,
+  "n_support": 762,
+  "beta_norm": 14.356188014305214,
+  "roc_6000": 0.9188338694206442,
+  "pr_6000": 0.8566742272457857,
+  "roc_block": 0.92,
+  "beta": [
+   1.6296371275281858,
+   -0.9211376865462004,
+   -3.6456380050116017,
+   5.949810695513102,
+   0.7195083377667437,
+   2.9043444931420153,
+   3.260880598052185,
+   -3.1296865838562047,
+   -0.6623955773435353,
+   0.773928227981632,
+   1.0399423371681344,
+   11.063661070486159
+  ],
+  "b": 0.8464610182597412,
+  "per_run": {
+   "devgrid_hw_ibm_marrakesh_s7_n50_1792281558.json": {
+    "pearson_r": 0.9450541943709588,
+    "slope": 0.055940950742525544,
+    "intercept": 0.008619566125938784,
+    "residual_sd": 0.006211488562583239,
+    "roc_hw": 0.8288,
+    "roc_exact": 0.92,
+    "delta": -0.09119999999999995,
+    "delong_p": 0.07088871703654548,
+    "boot_lo": -0.19699337121212127,
+    "boot_hi": 0.004615740740740696,
+    "boot_p": 0.064
+   },
+   "devgrid_hw_ibm_marrakesh_s7_n50_trgram_1792280663.json": {
+    "pearson_r": 0.9378555333148808,
+    "slope": 0.058567276139778086,
+    "intercept": 0.008912978468498891,
+    "residual_sd": 0.006956174166961143,
+    "roc_hw": 0.8176,
+    "roc_exact": 0.92,
+    "delta": -0.10240000000000005,
+    "delong_p": 0.03830894638291125,
+    "boot_lo": -0.2051573426573427,
+    "boot_hi": -0.010026273413001134,
+    "boot_p": 0.029
+   },
+   "topology_hw_ibm_marrakesh_s7_paired_1795492846.json": {
+    "pearson_r": 0.9573666581234554,
+    "slope": 0.11752092868733345,
+    "intercept": 0.021989527974114145,
+    "residual_sd": 0.011382486203757525,
+    "roc_hw": 0.8416,
+    "roc_exact": 0.92,
+    "delta": -0.07840000000000003,
+    "delong_p": 0.06440212115281224,
+    "boot_lo": -0.16725265251989385,
+    "boot_hi": -0.002074956293706222,
+    "boot_p": 0.045
+   }
+  },
+  "roc_hw_mean": 0.8293333333333334,
+  "roc_hw_sd": 0.012008885599144228,
+  "run_averaged": {
+   "roc_hw": 0.8575999999999999,
+   "roc_exact": 0.92,
+   "delta": -0.06240000000000001,
+   "delong_p": 0.11330646495453908,
+   "boot_lo": -0.1466666666666666,
+   "boot_hi": 0.008557347670250811,
+   "boot_p": 0.099
+  },
+  "other_ridge_values": {
+   "0.001": {
+    "roc_block": 0.92,
+    "roc_hw_mean": 0.8298666666666668,
+    "roc_hw": [
+     0.8288,
+     0.8192,
+     0.8416
+    ]
+   },
+   "0.01": {
+    "roc_block": 0.9184,
+    "roc_hw_mean": 0.8298666666666668,
+    "roc_hw": [
+     0.8288,
+     0.8192,
+     0.8416
+    ]
+   },
+   "0.1": {
+    "roc_block": 0.92,
+    "roc_hw_mean": 0.8336,
+    "roc_hw": [
+     0.8320000000000001,
+     0.8223999999999999,
+     0.8464
+    ]
+   }
+  }
+ },
+ "versions": {
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "scikit_learn": "1.9.0",
+  "qiskit": "2.4.2"
+ },
+ "runtime_s": 305.1
+}

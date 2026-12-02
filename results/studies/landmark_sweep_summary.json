@@ -1,0 +1,163 @@
+{
+ "what": "accuracy of the trained cross-layer kernel with a Nystrom approximation on l landmark windows; l circuits per window on hardware",
+ "protocol": {
+  "splits": [
+   7,
+   17,
+   27
+  ],
+  "n_test": 6000,
+  "landmark_draws_per_count": 10,
+  "landmark_choice": "uniform at random from the training windows",
+  "svm": "same class, C grid and group-aware cross-validation as the dense detector",
+  "seconds_per_circuit": 0.3,
+  "dense_reference": "the published dense detector of each split (stored test scores; C identified by reproducing them)"
+ },
+ "dense_reference": {
+  "per_split": [
+   {
+    "roc_auc": 0.9254389652792645,
+    "pr_auc": 0.8750256616668065,
+    "best_C": 0.1,
+    "n_support": 888,
+    "seed": 7,
+    "n_train": 3023,
+    "n_test": 6000,
+    "refit_here_roc_auc": 0.9254389652792645,
+    "refit_here_C": 0.1
+   },
+   {
+    "roc_auc": 0.8980009299134627,
+    "pr_auc": 0.8515313812915122,
+    "best_C": 0.1,
+    "n_support": 1059,
+    "seed": 17,
+    "n_train": 3004,
+    "n_test": 6007,
+    "refit_here_roc_auc": 0.8980009299134627,
+    "refit_here_C": 0.1
+   },
+   {
+    "roc_auc": 0.8722292782714296,
+    "pr_auc": 0.8136845728530793,
+    "best_C": 1.0,
+    "n_support": 1177,
+    "seed": 27,
+    "n_train": 3007,
+    "n_test": 6002,
+    "refit_here_roc_auc": 0.8648172347431442,
+    "refit_here_C": 0.1
+   }
+  ],
+  "roc_auc_mean": 0.8985563911547189,
+  "roc_auc_sd": 0.02660919203510024,
+  "pr_auc_mean": 0.8467472052704661,
+  "support_vectors_mean": 1041.3333333333333,
+  "circuits_per_window": 1041.3333333333333,
+  "qpu_seconds_per_window": 312.4
+ },
+ "by_landmarks": [
+  {
+   "landmarks": 8,
+   "circuits_per_window": 8,
+   "qpu_seconds_per_window": 2.4,
+   "roc_auc_mean": 0.8884891875499994,
+   "roc_auc_sd_over_splits": 0.03436392951180674,
+   "roc_auc_sd_over_draws": 0.002762131675766553,
+   "pr_auc_mean": 0.8189450306744938,
+   "pr_auc_sd_over_splits": 0.03679814846607929,
+   "roc_auc_minus_dense": -0.010067203604719466,
+   "roc_auc_fraction_of_dense": 0.988796247287516
+  },
+  {
+   "landmarks": 16,
+   "circuits_per_window": 16,
+   "qpu_seconds_per_window": 4.8,
+   "roc_auc_mean": 0.8906740249138516,
+   "roc_auc_sd_over_splits": 0.032097228732101774,
+   "roc_auc_sd_over_draws": 0.002372213998755922,
+   "pr_auc_mean": 0.824613621975502,
+   "pr_auc_sd_over_splits": 0.03913533844878261,
+   "roc_auc_minus_dense": -0.007882366240867245,
+   "roc_auc_fraction_of_dense": 0.9912277445038951
+  },
+  {
+   "landmarks": 32,
+   "circuits_per_window": 32,
+   "qpu_seconds_per_window": 9.6,
+   "roc_auc_mean": 0.8905289032380965,
+   "roc_auc_sd_over_splits": 0.028594899743247783,
+   "roc_auc_sd_over_draws": 0.003070940521167303,
+   "pr_auc_mean": 0.828417770721023,
+   "pr_auc_sd_over_splits": 0.04017591360578054,
+   "roc_auc_minus_dense": -0.008027487916622333,
+   "roc_auc_fraction_of_dense": 0.9910662391413116
+  },
+  {
+   "landmarks": 64,
+   "circuits_per_window": 64,
+   "qpu_seconds_per_window": 19.2,
+   "roc_auc_mean": 0.890705072169027,
+   "roc_auc_sd_over_splits": 0.02828478972637496,
+   "roc_auc_sd_over_draws": 0.0018141382997507495,
+   "pr_auc_mean": 0.8307092146922482,
+   "pr_auc_sd_over_splits": 0.04133310011446511,
+   "roc_auc_minus_dense": -0.007851318985691913,
+   "roc_auc_fraction_of_dense": 0.991262296876435
+  },
+  {
+   "landmarks": 128,
+   "circuits_per_window": 128,
+   "qpu_seconds_per_window": 38.4,
+   "roc_auc_mean": 0.893784109324253,
+   "roc_auc_sd_over_splits": 0.029474903008637903,
+   "roc_auc_sd_over_draws": 0.002644117295006143,
+   "pr_auc_mean": 0.8367634609506619,
+   "pr_auc_sd_over_splits": 0.04235814573673182,
+   "roc_auc_minus_dense": -0.004772281830465852,
+   "roc_auc_fraction_of_dense": 0.9946889456494399
+  },
+  {
+   "landmarks": 256,
+   "circuits_per_window": 256,
+   "qpu_seconds_per_window": 76.8,
+   "roc_auc_mean": 0.8948113317767081,
+   "roc_auc_sd_over_splits": 0.03099347423463143,
+   "roc_auc_sd_over_draws": 0.0003086584015142192,
+   "pr_auc_mean": 0.8383705864061438,
+   "pr_auc_sd_over_splits": 0.0444087729164239,
+   "roc_auc_minus_dense": -0.003745059378010729,
+   "roc_auc_fraction_of_dense": 0.9958321376211036
+  },
+  {
+   "landmarks": 512,
+   "circuits_per_window": 512,
+   "qpu_seconds_per_window": 153.6,
+   "roc_auc_mean": 0.8943509078060216,
+   "roc_auc_sd_over_splits": 0.02928997853391729,
+   "roc_auc_sd_over_draws": 0.0016699916064930416,
+   "pr_auc_mean": 0.8377335239592876,
+   "pr_auc_sd_over_splits": 0.041248068544266346,
+   "roc_auc_minus_dense": -0.004205483348697303,
+   "roc_auc_fraction_of_dense": 0.9953197335302542
+  },
+  {
+   "landmarks": 1024,
+   "circuits_per_window": 1024,
+   "qpu_seconds_per_window": 307.2,
+   "roc_auc_mean": 0.887689130186215,
+   "roc_auc_sd_over_splits": 0.027344265384805683,
+   "roc_auc_sd_over_draws": 0.004268834085570442,
+   "pr_auc_mean": 0.8214313315319982,
+   "pr_auc_sd_over_splits": 0.03589855294258444,
+   "roc_auc_minus_dense": -0.010867260968503878,
+   "roc_auc_fraction_of_dense": 0.9879058664815253
+  }
+ ],
+ "smallest_landmark_count_within_0.01_roc_auc_of_dense": 16,
+ "versions": {
+  "numpy": "2.4.6",
+  "scikit_learn": "1.9.0"
+ },
+ "runtime_s": 236.4
+}

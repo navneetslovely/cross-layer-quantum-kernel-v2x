@@ -1,0 +1,235 @@
+{
+ "what": "bipartite and all-pairs map measured in the same job; three runs of the bipartite 50-window block; replicate jobs",
+ "protocol": {
+  "backend": "ibm_marrakesh",
+  "initial_layout": [
+   33,
+   34,
+   35,
+   39,
+   51,
+   52,
+   53,
+   58
+  ],
+  "shots": 1024,
+  "optimization_level": 3,
+  "seed_transpiler": 7,
+  "error_mitigation": "none",
+  "circuit_order": "the circuits of the two maps alternate inside each job",
+  "surrogate": "12-support-vector SVM fitted on the exact training Gram of each map",
+  "tests": "DeLong paired test; sender-grouped bootstrap (B=2000); bootstrap over test windows (B=4000, seed 7)",
+  "scores": "decision scores rounded to 10 decimals, so mathematically tied windows are tied on every machine"
+ },
+ "check_bipartite_exact_kernel_max_abs_diff": 3.8678747167564254e-05,
+ "bipartite_block_all_runs": {
+  "n_runs": 3,
+  "n_entries_total": 1800,
+  "runs": [
+   {
+    "file": "devgrid_hw_ibm_marrakesh_s7_n50_trgram_1792280663.json",
+    "qpu_seconds_of_job": "203",
+    "n_entries": 600,
+    "pearson_r": 0.9378561854093042,
+    "slope": 0.058567040153029735,
+    "intercept": 0.008912969759870127,
+    "measured_mean": 0.0278857421875,
+    "exact_mean": 0.32394965458483055,
+    "roc_hw": 0.7704,
+    "roc_exact": 0.8815999999999999,
+    "delta": -0.11119999999999997,
+    "delong_p": 0.004378503951562923,
+    "boot_ci": [
+     -0.20082168876499254,
+     -0.04140385728276363
+    ],
+    "boot_p": 0.001
+   },
+   {
+    "file": "devgrid_hw_ibm_marrakesh_s7_n50_1792281558.json",
+    "qpu_seconds_of_job": "183",
+    "n_entries": 600,
+    "pearson_r": 0.9450547470514244,
+    "slope": 0.055940719157206074,
+    "intercept": 0.008619559810129424,
+    "measured_mean": 0.026741536458333333,
+    "exact_mean": 0.32394965458483055,
+    "roc_hw": 0.8144,
+    "roc_exact": 0.8815999999999999,
+    "delta": -0.06719999999999993,
+    "delong_p": 0.09971947093758507,
+    "boot_ci": [
+     -0.1509189723320158,
+     0.0059635714285712375
+    ],
+    "boot_p": 0.074
+   },
+   {
+    "file": "topology_hw_ibm_marrakesh_s7_paired_1795492846.json",
+    "qpu_seconds_of_job": 368.0,
+    "n_entries": 600,
+    "pearson_r": 0.9573675220729302,
+    "slope": 0.1175204794977103,
+    "intercept": 0.02198950261423977,
+    "measured_mean": 0.060060221354166665,
+    "exact_mean": 0.32394965458483055,
+    "roc_hw": 0.856,
+    "roc_exact": 0.8815999999999999,
+    "delta": -0.025600000000000067,
+    "delong_p": 0.31805763450119684,
+    "boot_ci": [
+     -0.08333333333333337,
+     0.02517327922077916
+    ],
+    "boot_p": 0.346
+   }
+  ],
+  "r_mean": 0.946759484844553,
+  "r_sd": 0.009866745299632995,
+  "slopes": [
+   0.058567040153029735,
+   0.055940719157206074,
+   0.1175204794977103
+  ],
+  "roc_hw_mean": 0.8136,
+  "roc_hw_sd": 0.042805607109349594,
+  "roc_exact": 0.8815999999999999,
+  "per_run_delta": [
+   -0.11119999999999997,
+   -0.06719999999999993,
+   -0.025600000000000067
+  ],
+  "per_run_delong_p": [
+   0.004378503951562923,
+   0.09971947093758507,
+   0.31805763450119684
+  ],
+  "run_averaged_score": {
+   "roc_hw": 0.8200000000000001,
+   "roc_exact": 0.8815999999999999,
+   "delta": -0.06159999999999988,
+   "delong_p": 0.03869563068827705,
+   "boot_ci": [
+    -0.1304366996395983,
+    -0.007574490726664636
+   ],
+   "boot_p": 0.017,
+   "n_boot": 2000
+  }
+ },
+ "same_job": [
+  {
+   "file": "topology_hw_ibm_marrakesh_s7_paired_1795492846.json",
+   "backend": "ibm_marrakesh",
+   "qpu_seconds": 368.0,
+   "n_circuits": 1200,
+   "n_test_windows": 50,
+   "bipartite": {
+    "n_entries": 600,
+    "pearson_r": 0.9573675220729302,
+    "slope": 0.1175204794977103,
+    "intercept": 0.02198950261423977,
+    "measured_mean": 0.060060221354166665,
+    "exact_mean": 0.32394965458483055,
+    "roc_hw": 0.856,
+    "roc_exact": 0.8815999999999999,
+    "delta": -0.025600000000000067,
+    "delong_p": 0.31805763450119684,
+    "boot_ci": [
+     -0.08333333333333337,
+     0.02517327922077916
+    ],
+    "boot_p": 0.346
+   },
+   "all_pairs": {
+    "n_entries": 600,
+    "pearson_r": 0.9228815889170195,
+    "slope": 0.06471942383972401,
+    "intercept": 0.01308402919494042,
+    "measured_mean": 0.032472330729166665,
+    "exact_mean": 0.29957469309740586,
+    "roc_hw": 0.8303999999999999,
+    "roc_exact": 0.8655999999999999,
+    "delta": -0.03520000000000012,
+    "delong_p": 0.24976978466391386,
+    "boot_ci": [
+     -0.10153256704980829,
+     0.025864867890729944
+    ],
+    "boot_p": 0.236
+   },
+   "r_difference": 0.03448593315591064,
+   "slope_ratio": 1.8158455765729118,
+   "r_difference_ci": [
+    0.022761397919700447,
+    0.04852705268841065
+   ],
+   "r_difference_p": 0.0,
+   "slope_ratio_ci": [
+    1.736891179628213,
+    1.8991809275502827
+   ],
+   "roc_hw_difference": 0.025600000000000067,
+   "roc_delong_p": 0.544756460277765,
+   "roc_boot_ci": [
+    -0.055407407407407384,
+    0.11725265251989374
+   ],
+   "n_sender_groups": 46
+  }
+ ],
+ "replicate_jobs": {
+  "n_jobs": 3,
+  "n_circuits": 288,
+  "qpu_seconds": 95.0,
+  "test_windows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12
+  ],
+  "n_test_windows": 12,
+  "bipartite": {
+   "n_entries": 144,
+   "pearson_r": 0.8717865009628957,
+   "slope": 0.07140598844656852,
+   "intercept": 0.020869978450236342,
+   "measured_mean": 0.04576280381944445,
+   "exact_mean": 0.3486097722438899
+  },
+  "all_pairs": {
+   "n_entries": 144,
+   "pearson_r": 0.8497121678664094,
+   "slope": 0.04118177632513372,
+   "intercept": 0.014166850369968296,
+   "measured_mean": 0.027289496527777776,
+   "exact_mean": 0.31865177582931453
+  },
+  "r_difference": 0.02207433309648632,
+  "slope_ratio": 1.7339220115910494,
+  "r_difference_ci": [
+   0.000728149357261715,
+   0.05730228454619239
+  ],
+  "r_difference_p": 0.044,
+  "slope_ratio_ci": [
+   1.5091069256309053,
+   1.9504388220408078
+  ]
+ },
+ "versions": {
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "scikit_learn": "1.9.0",
+  "qiskit": "2.4.2"
+ },
+ "runtime_s": 56.9
+}

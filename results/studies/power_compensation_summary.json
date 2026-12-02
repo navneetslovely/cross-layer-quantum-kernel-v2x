@@ -1,0 +1,158 @@
+{
+ "what": "transmit-power compensation of a false position, emulated on the recorded receptions",
+ "protocol": {
+  "runs": 9,
+  "attacks": [
+   "const_pos",
+   "const_offset",
+   "random_pos",
+   "random_offset",
+   "eventual_stop",
+   "drift",
+   "replay",
+   "sybil"
+  ],
+  "limits_db": {
+   "limit_6dB": 6.0,
+   "unlimited": null
+  },
+  "target": "receiver with the most receptions of the attacker identity",
+  "offset": "10 * eta * log10(d_true / d_claim) at the target, clipped to the limit; added at every receiver",
+  "window": "blocks of 10 consecutive receptions of one identity at one receiver (at least 5)",
+  "path_loss_exponent": 2.75,
+  "rx_sensitivity_dbm": -94,
+  "not_emulated": "receptions that a higher transmit power would newly create"
+ },
+ "coverage": {
+  "attack_receptions": 3891246,
+  "with_true_position": 3890095,
+  "message_received_by_target": 2892653
+ },
+ "limit_6dB": {
+  "benign": {
+   "receptions": 12073150,
+   "residual_median_m": 7.324544906616211,
+   "residual_p95_m": 43.829933166503906,
+   "blocks": 1210287
+  },
+  "power_offset_db": {
+   "median_abs": 6.0,
+   "share_of_messages_at_the_limit": 0.6287716681770404
+  },
+  "target": {
+   "receptions": 320271,
+   "receptions_lost_after": 0,
+   "residual_median_m_before": 34.40842056274414,
+   "residual_median_m_after": 20.496543884277344,
+   "below_benign_p95_before": 0.5447105732332931,
+   "below_benign_p95_after": 0.6188321765005261,
+   "blocks_before": 32088,
+   "blocks_after": 32088,
+   "auc_window_residual_before": 0.8013397518158367,
+   "auc_window_residual_after": 0.7091502918992251
+  },
+  "other_receivers": {
+   "receptions": 2572382,
+   "receptions_lost_after": 0,
+   "residual_median_m_before": 32.418785095214844,
+   "residual_median_m_after": 34.86845397949219,
+   "below_benign_p95_before": 0.5685364770862181,
+   "below_benign_p95_after": 0.5672567293660117,
+   "blocks_before": 257745,
+   "blocks_after": 257745,
+   "auc_window_residual_before": 0.8201335199129519,
+   "auc_window_residual_after": 0.8314221334185534
+  },
+  "multi_receiver_spread": {
+   "sender_seconds_attack_before": 34728,
+   "sender_seconds_attack_after": 34728,
+   "sender_seconds_benign": 175155,
+   "auc_before": 0.8861341884597018,
+   "auc_after": 0.8861341884597018,
+   "median_attack_before": 0.7584397196769714,
+   "median_attack_after": 0.7584397196769714,
+   "median_benign": 0.266300231218338,
+   "attack_messages_with_two_or_more_receivers": 0.8918195608611659
+  },
+  "across_runs_mean": {
+   "auc_target_before": 0.8148658249817214,
+   "auc_target_after": 0.7168266443143554,
+   "auc_other_before": 0.8313628645593094,
+   "auc_other_after": 0.8435896955851709,
+   "auc_spread_before": 0.855342783279337,
+   "auc_spread_after": 0.855342783279337
+  },
+  "across_runs_sd": {
+   "auc_target_before": 0.04144692041586054,
+   "auc_target_after": 0.04515018232418607,
+   "auc_other_before": 0.039533878147318284,
+   "auc_other_after": 0.0321551306394718,
+   "auc_spread_before": 0.06764539610071854,
+   "auc_spread_after": 0.06764539610071854
+  }
+ },
+ "unlimited": {
+  "benign": {
+   "receptions": 12073150,
+   "residual_median_m": 7.324544906616211,
+   "residual_p95_m": 43.829933166503906,
+   "blocks": 1210287
+  },
+  "power_offset_db": {
+   "median_abs": 11.330663681030273,
+   "share_of_messages_at_the_limit": 0.0
+  },
+  "target": {
+   "receptions": 320271,
+   "receptions_lost_after": 45177,
+   "residual_median_m_before": 34.40842056274414,
+   "residual_median_m_after": 7.377739429473877,
+   "below_benign_p95_before": 0.5447105732332931,
+   "below_benign_p95_after": 0.9270431198063207,
+   "blocks_before": 32088,
+   "blocks_after": 27568,
+   "auc_window_residual_before": 0.8013397518158367,
+   "auc_window_residual_after": 0.5199353802214306
+  },
+  "other_receivers": {
+   "receptions": 2572382,
+   "receptions_lost_after": 778280,
+   "residual_median_m_before": 32.418785095214844,
+   "residual_median_m_after": 29.845420837402344,
+   "below_benign_p95_before": 0.5685364770862181,
+   "below_benign_p95_after": 0.6200639651480239,
+   "blocks_before": 257745,
+   "blocks_after": 179794,
+   "auc_window_residual_before": 0.8201335199129519,
+   "auc_window_residual_after": 0.8110982113788655
+  },
+  "multi_receiver_spread": {
+   "sender_seconds_attack_before": 34728,
+   "sender_seconds_attack_after": 31988,
+   "sender_seconds_benign": 175155,
+   "auc_before": 0.8861341884597018,
+   "auc_after": 0.8105753635946955,
+   "median_attack_before": 0.7584397196769714,
+   "median_attack_after": 0.5497252345085144,
+   "median_benign": 0.266300231218338,
+   "attack_messages_with_two_or_more_receivers": 0.8918195608611659
+  },
+  "across_runs_mean": {
+   "auc_target_before": 0.8148658249817214,
+   "auc_target_after": 0.5392747762280181,
+   "auc_other_before": 0.8313628645593094,
+   "auc_other_after": 0.8232656089888803,
+   "auc_spread_before": 0.855342783279337,
+   "auc_spread_after": 0.8015949035260326
+  },
+  "across_runs_sd": {
+   "auc_target_before": 0.04144692041586054,
+   "auc_target_after": 0.04252527859711556,
+   "auc_other_before": 0.039533878147318284,
+   "auc_other_after": 0.02974492297181801,
+   "auc_spread_before": 0.06764539610071854,
+   "auc_spread_after": 0.039615490553463105
+  }
+ },
+ "runtime_s": 52.0
+}
