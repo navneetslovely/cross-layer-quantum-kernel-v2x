@@ -1,11 +1,11 @@
-"""H2 — robustness vs packet loss, via controlled injection.
+"""Robustness vs packet loss, via controlled injection.
 
-After the BUG-4 jitter fix the 802.11p channel no longer saturates at the swept
+With per-vehicle send-time jitter the 802.11p channel does not saturate at the swept
 densities (reception ~95-99%), so sweeping vehicle density produces an almost flat
 degradation curve. This experiment instead injects packet loss *directly*: at each
 level p in `packet_loss_grid`, a fraction p of receptions is dropped at random before
 windowing (faithful message-level loss; windows thin, some fall below min_messages),
-and every model is trained AND evaluated on that thinned data. The result is the H2
+and every model is trained AND evaluated on that thinned data. The result is the
 degradation curve — detection metric vs packet loss — with grouped-bootstrap CIs and a
 quantum-vs-classical significance test at each level.
 
@@ -17,9 +17,8 @@ CAVEAT (survivorship): because loss preferentially removes *sparse* windows (tho
 — so metrics can RISE at moderate loss before the windowable population collapses. The
 curve therefore mixes feature-quality degradation (hurts) with window selection (helps).
 Read it as "detection on windows that still form under loss," and report the survivorship
-honestly. A cleaner, strictly-monotonic feature-degradation curve would fix a test
-population at p=0 and degrade only those windows' features (retaining sub-min windows) —
-a larger change, deferred unless the headline needs it.
+with it. The fixed-population curve of scripts/studies/fixed_span_loss.py fixes a test
+population at p=0 and degrades only those windows' features (retaining sub-min windows).
 """
 from __future__ import annotations
 
@@ -137,7 +136,7 @@ def run(config_path: str) -> dict:
         for metric in ("pr_auc", "roc_auc"):
             degradation_curves(matched, "packet_loss", metric, "model",
                                out_dir / f"{metric}_vs_packetloss.png",
-                               f"{metric.upper()} vs packet loss (H2)",
+                               f"{metric.upper()} vs packet loss",
                                ci=(f"{metric}_lo", f"{metric}_hi"))
 
     elapsed = round(time.time() - t0, 1)

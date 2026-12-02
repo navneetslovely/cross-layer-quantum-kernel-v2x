@@ -1,4 +1,4 @@
-"""H3 — low-label learning curves.
+"""Low-label learning curves.
 
 At a fixed sweep point, train each model on increasing numbers of labelled windows
 (group-aware subsampling, several repeats) and evaluate on a fixed held-out test

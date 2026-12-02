@@ -29,7 +29,7 @@
       "cross_layer/trained": 0.6300531625747681,
       "zz_full/trained": 0.6340664029121399
     },
-    "reading": "positive main_effect_training = training helps; positive topology effect = the bipartite cross-layer placement helps at matched training state. Compare magnitudes: this is the honest decomposition of the published cross-layer >> ZZ gap."
+    "reading": "positive main_effect_training = training helps; positive topology effect = the bipartite cross-layer placement helps at matched training state. Compare magnitudes: this is the decomposition of the published cross-layer >> ZZ gap."
   },
   "paired_contrasts": {
     "cross_minus_cross_fixed": {

@@ -8,8 +8,8 @@ count with the same eight-dimensional input; same sample count with the full
 19-dimensional input where possible; full-data classical scaling) and the full
 hyperparameter table of the classical baselines.
 
-WHERE TABLE I LIVES
--------------------
+WHERE TABLE III LIVES
+---------------------
 The paper main-detection table (tab:rq1)
 is the packet_loss=0.0 slice of results/packetloss_dev/packetloss_results.csv
 (src/qkv2x/experiments/packetloss.py + configs/experiments/packetloss.yaml):
@@ -20,7 +20,7 @@ The 3-seed replication of the matched comparison is results/dev_grid_multiseed/
 WHAT THIS SCRIPT DOES (read-only w.r.t. src/, configs/, existing results)
 -------------------------------------------------------------------------
 1. FAIRNESS FACTS, answered from the code with file:line citations AND verified
-   empirically by reconstructing the exact Table-I split from
+   empirically by reconstructing the exact Table III split from
    runs/dev_grid/features.parquet (identical loader to scripts/dev_multiseed.py):
    shared split / shared 8-dim PCA input / matched train subset identity (including
    the run_model-internal re-cap that the quantum branch applies) / what the
@@ -134,7 +134,7 @@ def main() -> None:
     full_cap = 15000                                       # configs/experiments/packetloss.yaml
 
     # ------------------------------------------------------------------ #
-    # 1. Reconstruct the exact Table-I split and verify invariants
+    # 1. Reconstruct the exact Table III split and verify invariants
     # ------------------------------------------------------------------ #
     data = _load()
     n_windows = len(data)
@@ -169,10 +169,10 @@ def main() -> None:
     recon_ok = (invariants["n_windows"] == 90553 and invariants["n_test"] == 26392
                 and invariants["n_test_pos"] == 5752
                 and invariants["n_train_matched"] == 3023)
-    print(f"[baseline_fairness] invariants vs published Table I: {invariants} -> "
+    print(f"[baseline_fairness] invariants vs published Table III: {invariants} -> "
           f"{'MATCH' if recon_ok else 'MISMATCH'}")
     if not recon_ok:
-        raise SystemExit("reconstructed split does not match the published Table I "
+        raise SystemExit("reconstructed split does not match the published Table III "
                          "counts -- refusing to continue (would compare unlike things)")
 
     # shared 8-dim PCA input: reducer fit on the UNCAPPED train split (packetloss.py:73)
@@ -184,7 +184,7 @@ def main() -> None:
     assert Xr.shape[1] == 8
 
     # ------------------------------------------------------------------ #
-    # 2. Published comparisons (i) and (iii) from the Table-I source CSV
+    # 2. Published comparisons (i) and (iii) from the Table III source CSV
     # ------------------------------------------------------------------ #
     pub = pd.read_csv(PUBLISHED)
     pub0 = pub[pub["packet_loss"] == 0.0].copy()
@@ -352,13 +352,13 @@ def main() -> None:
                      " has n_test=26,392, n_pos=5,752.",
          "file_line": "src/qkv2x/experiments/packetloss.py:81,102"},
         {"fact": "validation_split_usage",
-         "answer": "Shared but unused by Table-I models",
+         "answer": "Shared but unused by Table III models",
          "evidence": "va (15% of groups) is carved out identically for all models;"
                      " the matched classical and quantum SVMs tune by internal CV on"
                      " the train subset instead (GridSearchCV / group-aware C-grid"
                      " CV). va is consumed only by the one-class detectors"
                      " (nu selection) and the LSTM (early model selection), which are"
-                     " not Table-I rows.",
+                     " not Table III rows.",
          "file_line": "src/qkv2x/experiments/common.py:303-313,367-389; "
                       "src/qkv2x/models/qsvm.py:36-60"},
         {"fact": "comparable_tuning_budgets",

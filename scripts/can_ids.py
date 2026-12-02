@@ -1,11 +1,11 @@
 """CAN-IDS detection study on HCRL Car-Hacking + CIC-IoV-2024 (extends scripts/road_ids.py to 3 datasets).
 
 Runs the same model zoo (qsvm_crosslayer, qsvm_zz, rbf_svm, random_forest, xgboost, mlp) on two more
-in-vehicle CAN datasets, with leakage-safe family-aware splits and grouped bootstrap CIs. Honest
-headline checks per dataset: (a) does the trained cross-layer kernel beat the untrained ZZ ablation?
+in-vehicle CAN datasets, with leakage-safe family-aware splits and grouped bootstrap CIs.
+Headline checks per dataset: (a) does the trained cross-layer kernel beat the untrained ZZ ablation?
 (b) is there any quantum advantage over the best classical baseline? (expected: cross-layer>>ZZ, no advantage.)
 
-Dataset fit notes (honest):
+Dataset fit notes:
   * HCRL has TIMESTAMPS -> the two qubit registers are timing/rate (WHEN) x payload/ID content (WHAT),
     the same cross-layer split as ROAD.
   * CIC-IoV-2024 has NO timestamp (per-frame ID + 8 payload bytes) -> the split is ID-STRUCTURE (A) x

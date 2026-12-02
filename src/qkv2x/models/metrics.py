@@ -75,9 +75,9 @@ def grouped_bootstrap_ci(y_true, scores, groups, n_boot: int = 200, seed: int = 
     """Confidence intervals via GROUPED bootstrap.
 
     Resamples whole transmitters (`groups`) with replacement so that the correlated
-    windows of one physical sender stay together — the honest unit of resampling for
+    windows of one physical sender stay together — the appropriate unit of resampling for
     these data. Returns {metric: {mean, lo, hi}} at the (1-alpha) level. This is how we
-    get error bars on the single-split H2/RQ3 point estimates."""
+    get error bars on single-split point estimates."""
     y = np.asarray(y_true).astype(int)
     s = np.asarray(scores, dtype=float)
     g = np.asarray(groups)

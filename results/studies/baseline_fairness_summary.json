@@ -97,8 +97,8 @@
     },
     {
       "fact": "validation_split_usage",
-      "answer": "Shared but unused by Table-I models",
-      "evidence": "va (15% of groups) is carved out identically for all models; the matched classical and quantum SVMs tune by internal CV on the train subset instead (GridSearchCV / group-aware C-grid CV). va is consumed only by the one-class detectors (nu selection) and the LSTM (early model selection), which are not Table-I rows.",
+      "answer": "Shared but unused by Table III models",
+      "evidence": "va (15% of groups) is carved out identically for all models; the matched classical and quantum SVMs tune by internal CV on the train subset instead (GridSearchCV / group-aware C-grid CV). va is consumed only by the one-class detectors (nu selection) and the LSTM (early model selection), which are not Table III rows.",
       "file_line": "src/qkv2x/experiments/common.py:303-313,367-389; src/qkv2x/models/qsvm.py:36-60"
     },
     {

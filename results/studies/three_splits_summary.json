@@ -13,7 +13,7 @@
       "nextgen_baselines_per_seed": "results/nextgen_multiseed/per_seed.csv",
       "nextgen_baselines_shipped_summary": "results/nextgen_multiseed/seed_summary.csv"
     },
-    "nextgen_two_source_note": "NextGen per-seed rows live in two shipped files produced by two runs on the SAME official-split assembly (n_test=2399, n_pos=517 in both): the main experiment run (qsvm_crosslayer/qsvm_zz/rbf_svm/random_forest, variant 'full') and the A4 multi-seed baseline run (knn_bagging/mlp/xgboost). Both are aggregated per source; no rows are pooled across sources for any single model.",
+    "nextgen_two_source_note": "NextGen per-seed rows live in two shipped files produced by two runs on the SAME official-split assembly (n_test=2399, n_pos=517 in both): the main experiment run (qsvm_crosslayer/qsvm_zz/rbf_svm/random_forest, variant 'full') and the multi-seed baseline run (knn_bagging/mlp/xgboost). Both are aggregated per source; no rows are pooled across sources for any single model.",
     "metrics": [
       "roc_auc",
       "pr_auc",
@@ -25,7 +25,7 @@
       17,
       27
     ],
-    "ci_method": "two-sided 95% Student t CI with n-1 dof on the per-seed values: mean +/- t_{0.975,n-1} * sd/sqrt(n), sd with ddof=1. n=3 seeds -> t_{0.975,2}=4.30265; intervals are WIDE by construction -- that is the honest consequence of three splits.",
+    "ci_method": "two-sided 95% Student t CI with n-1 dof on the per-seed values: mean +/- t_{0.975,n-1} * sd/sqrt(n), sd with ddof=1. n=3 seeds -> t_{0.975,2}=4.30265; intervals are WIDE by construction -- that is the consequence of three splits.",
     "no_pooling": "each (dataset, source, model, metric) aggregated over its own 3 seeds only",
     "exclusions": [
       {

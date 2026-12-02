@@ -4,7 +4,7 @@
   "runtime_s": 74.8,
   "item": "domain_kernel domain-matched classical kernel control",
   "protocol": {
-    "task": "dev_grid main binary detection, matched-N Table-I protocol",
+    "task": "dev_grid main binary detection, matched-N replication protocol",
     "data": "runs/dev_grid/features.parquet (90,553 windows, 19 features)",
     "split": {
       "fn": "qkv2x.experiments.common.group_split",
@@ -77,7 +77,7 @@
     "rbf_svm_refit_vs_stored_scores_max_abs_diff": 1.2079226507921703e-13
   },
   "published_context": {
-    "source_seed7": "results/dev_grid_multiseed/binary_results.csv (seed-7 rows; produced by scripts/dev_multiseed.py = Table I matched-N)",
+    "source_seed7": "results/dev_grid_multiseed/binary_results.csv (seed-7 rows; produced by scripts/dev_multiseed.py = replication protocol)",
     "source_multiseed": "results/dev_grid_multiseed/multiseed.csv (3-seed mean+-std)",
     "qsvm_crosslayer_seed7": {
       "pr_auc": 0.8750256616668065,

@@ -49,7 +49,7 @@ KTA tunes the REPRESENTATION by gradient descent (200 Adam steps over 64 map
 parameters, objective = centered kernel-target alignment, no model refit); a classical
 grid tunes the CLASSIFIER by enumeration (n_configs points, objective = cross-validated
 average precision, one refit per point). These are different search paradigms and no
-exchange rate between them is claimed. The honest statement is a side-by-side of
+exchange rate between them is claimed. The appropriate statement is a side-by-side of
 BUDGETS in each currency (enumerated configs / model fits / gradient steps / seconds),
 plus the observation that the quantum models' STRUCTURAL hyperparameters (n_layers,
 entangler, coupling, kappa, KTA lr/epochs/batch/init) were FIXED a priori and never
@@ -62,8 +62,8 @@ Per-model wall clock of the PUBLISHED run is IRRECOVERABLE: results/packetloss_d
 {summary,provenance}.json record only one aggregate `wall_time_s` = 858.5 s for the
 whole packet-loss sweep (11 loss levels x 8 model rows + 200-replicate bootstraps),
 with no per-model breakdown, and no other artefact in results/ carries per-model timing
-for the Table-I models. tuning_budget therefore RE-MEASURES the tuning cost here, on this
-machine, under the exact matched-N Table-I protocol (dev_grid, split seed 7, the
+for the Table III models. tuning_budget therefore RE-MEASURES the tuning cost here, on this
+machine, under the exact matched-N Table III protocol (dev_grid, split seed 7, the
 identical 3,023-window group-capped train subset -> 3,000 after the quantum branch's
 internal re-cap, the identical 4+4 blockwise-PCA coordinates), and labels those numbers
 as a re-measurement, not as the published run's timing.
@@ -335,7 +335,7 @@ def main() -> None:
     L = int(qcfg["feature_map"].get("n_layers", 2))
 
     # ------------------------------------------------------------------ #
-    # 0. reconstruct the matched-N Table-I protocol (identical to baseline_fairness)
+    # 0. reconstruct the matched-N Table III protocol (identical to baseline_fairness)
     # ------------------------------------------------------------------ #
     data = _load()
     sp = feats["splits"]
@@ -354,7 +354,7 @@ def main() -> None:
           and invariants["n_train_quantum"] == 3000 and n_dim == 8)
     print(f"[tuning_budget] protocol invariants {invariants} -> {'MATCH' if ok else 'MISMATCH'}")
     if not ok:
-        raise SystemExit("reconstructed matched-N protocol does not match Table I -- "
+        raise SystemExit("reconstructed matched-N protocol does not match Table III -- "
                          "refusing to time unlike things")
 
     # fold-train size actually seen by a classical CV fit (for the MLP step bound)
@@ -546,7 +546,7 @@ def main() -> None:
     # 4. wall-clock RE-MEASUREMENT on the matched-N protocol
     # ------------------------------------------------------------------ #
     if measure:
-        print(f"\n--- wall-clock re-measurement on the matched-N Table-I protocol "
+        print(f"\n--- wall-clock re-measurement on the matched-N Table III protocol "
               f"(N_train={len(tr_match)} / quantum {len(tr_q)}, d={n_dim}, "
               f"dev_grid seed {SPLIT_SEED}) ---")
         from threadpoolctl import threadpool_limits
@@ -717,7 +717,7 @@ def main() -> None:
     # The classical comparators that BEAT the cross-layer QSVM over the three
     # sender-grouped splits (three_splits.csv / results/dev_grid_multiseed: ROC-AUC
     # rbf_svm 0.928+-0.005, random_forest 0.932+-0.010, xgboost 0.932+-0.008 vs
-    # qsvm_crosslayer 0.899+-0.027). The MLP is a matched-N Table-I row but is not in
+    # qsvm_crosslayer 0.899+-0.027). The MLP is a matched-N Table III row but is not in
     # the 3-seed set, so it is listed separately rather than claimed as "beats".
     beats_qsvm = ["rbf_svm", "random_forest", "xgboost"]
     larger = [m for m in classical if fits[m] > q_fits]
@@ -758,11 +758,11 @@ def main() -> None:
                              "0.521 (and qsvm_zz 0.279 / 0.332 / 0.319)"),
                 "reading": ("this is the ONE classical model that beats the QSVM on a "
                             "SMALLER tuning budget, and it strengthens rather than "
-                            "weakens the honest finding: the low-label winner is the "
+                            "weakens the main finding: the low-label winner is the "
                             "least-tuned model in the whole zoo, so the low-label "
                             "advantage belongs to the one-class/anomaly-detection "
                             "PARADIGM, not to tuning effort and not to quantum "
-                            "kernels (H3 refuted)."),
+                            "kernels."),
             },
             "verdict": ("CLASSICAL >= QUANTUM on the main binary comparison. Each of "
                         "the three classical comparators that beat the cross-layer QSVM "
@@ -819,13 +819,13 @@ def main() -> None:
         "unit_cost_caveat": ("One 'fit' is not one learner: a random-forest fit trains "
                              "200-500 trees and an XGBoost fit up to 400 boosting "
                              "rounds, so n_base_learners_total (measured) is the "
-                             "harsher and more honest cost measure -- and it is larger "
+                             "harsher and more complete cost measure -- and it is larger "
                              "for the classical side by three to four orders of "
                              "magnitude."),
         "models_beating_qsvm_over_3_splits": beats_qsvm,
     }
 
-    # axis-3 verdict needs the MEASURED MLP weight counts (or an honest fallback)
+    # axis-3 verdict needs the MEASURED MLP weight counts (or a documented fallback)
     mlp_w = measured.get("mlp", {}).get("mlp_weights_by_hidden_config")
     q_steps, q_params = kta_epochs, fm_facts["qsvm_crosslayer"]["n_params_effective"]
     if mlp_w:
@@ -943,7 +943,7 @@ def main() -> None:
                        "aggregate wall_time_s = 858.5 s for the entire packet-loss sweep "
                        "(11 loss levels x 8 model rows + 200-replicate grouped "
                        "bootstraps); no per-model timer is written anywhere in the "
-                       "Table-I pipeline, and no other artefact under results/ carries "
+                       "Table III pipeline, and no other artefact under results/ carries "
                        "per-model timing for these models."),
             "published_aggregate_wall_time_s": float(
                 json.loads(PUB_SUMMARY.read_text())["wall_time_s"]),

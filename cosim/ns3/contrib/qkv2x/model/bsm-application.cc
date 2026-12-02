@@ -162,7 +162,7 @@ BsmApplication::ScheduleNext()
     {
         interval = m_interval / m_profile.floodingFactor;
     }
-    // BUG-4 fix: do NOT schedule on a fixed grid. The FIRST send lands at a uniformly
+    // Do NOT schedule on a fixed grid. The FIRST send lands at a uniformly
     // random phase in [0, interval) so each vehicle has its own offset; subsequent sends
     // carry ±10% jitter so vehicles never re-align. Without this, every vehicle transmits
     // at the same 0.1 s step instants and collides en masse (~0 reception for normal

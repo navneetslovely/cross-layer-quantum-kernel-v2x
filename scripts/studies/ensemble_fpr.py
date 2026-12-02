@@ -139,7 +139,7 @@ def main() -> None:
 
     # cross-receiver fusion cost accounting (overhead, latency, trust, coordination)
     fusion_cost = {
-        "setting": "A5 cross-receiver fusion (scripts/crossreceiver_fusion.py): windows "
+        "setting": "cross-receiver fusion (scripts/crossreceiver_fusion.py): windows "
                    "of one claimed sender pooled across receivers per 20 s time bin",
         "communication_overhead": "each receiver reports one 19-float window "
                                   "feature vector (+ ids) per observed sender per "

@@ -41,13 +41,13 @@ the pooled windows.  Metrics: held-out recall (on the held-out attack rows), PR-
 ROC-AUC, with grouped bootstrap CIs.  Models: random_forest (always) + the cross-layer
 QSVM (capped train, O(N^2) Gram).
 
-Honest framing: if fusion does NOT lift replay/sybil, that is the reported finding.
+If fusion does NOT lift replay/sybil, that is the reported finding.
 No quantum-advantage claim is made; QSVM is included only as the project's detector.
 
 Outputs (results/crossreceiver/):
   fusion_results.csv  per (attack, representation, model): heldout_recall, pr_auc,
                        roc_auc, f1, mcc + grouped bootstrap CIs, n_test, n_pos.
-  finding.txt  the single-stream vs fused deltas + the honest verdict.
+  finding.txt  the single-stream vs fused deltas + the verdict.
   metadata.json / provenance.json  full training/testing/complexity provenance.
 
 Usage:
@@ -310,7 +310,7 @@ def main(argv=None):
                  f"time-bin; pool across receivers)")
     lines.append(f"fused groups: {len(yf):,} ({100.0*n_multi_rx/len(yf):.1f}% multi-receiver)")
     lines.append("")
-    # Graded, honest classification per (attack, model):
+    # Graded classification per (attack, model):
     #  FULL    — large lift AND the fused detector reaches a usable operating point
     #  (held-out recall >= 0.5 OR fused PR-AUC >= 0.90).
     #  PARTIAL — substantial lift (Δrecall >= 0.10 OR ΔPR-AUC >= 0.05) but the attack
@@ -351,9 +351,9 @@ def main(argv=None):
         verdict = ("FUSION SUBSTANTIALLY raises detectability of replay/Sybil — held-out "
                    "recall up ~3-4x and PR-AUC sharply higher — but does NOT fully cross "
                    "the frontier: recall stays moderate, so the attacks are mitigated, not "
-                   "solved. Honest PARTIAL result; cross-receiver disagreement is real signal.")
+                   "solved. PARTIAL result; cross-receiver disagreement is real signal.")
     else:
-        verdict = "FUSION DOES NOT move replay/sybil (honest negative)."
+        verdict = "FUSION DOES NOT move replay/sybil (negative result)."
     summary["verdict"] = verdict
     summary["n_full_moves"] = int(n_full)
     summary["n_partial_moves"] = int(n_partial)
@@ -391,7 +391,7 @@ def main(argv=None):
         notes=("Constructive proof-of-concept: pool per-receiver windows of the same "
                "claimed sender (cross-receiver) and test whether replay/sybil cross the "
                "detectability frontier vs the single-(sender,receiver)-stream baseline. "
-               "Honest: a null result is reported as-is; no quantum-advantage claim."),
+               "A null result is reported as-is; no quantum-advantage claim."),
     )
     print(f"\n[a5] wrote {len(df)} rows -> {out}/fusion_results.csv "
           f"({time.time()-t0:.1f}s)")

@@ -25,7 +25,7 @@ mlp:
   max_iter: 400
   early_stopping: true
 
-ocsvm:                 # classical one-class SVM (RBF) — the honest counterpart to ocsvm_quantum
+ocsvm:                 # classical one-class SVM (RBF) — the counterpart to ocsvm_quantum
   nu_grid: [0.01, 0.05, 0.10]   # same grid as quantum.yaml::ocsvm for a fair head-to-head
   gamma: scale                  # RBF bandwidth (sklearn 'scale' = 1/(n_features*Var))
 

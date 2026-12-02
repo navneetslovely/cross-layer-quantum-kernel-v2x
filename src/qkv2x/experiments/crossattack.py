@@ -1,4 +1,4 @@
-"""RQ3 — cross-attack generalisation.
+"""Cross-attack generalisation.
 
 For each held-out attack: train on benign + all OTHER attacks, then test on
 benign + the held-out attack only. Measures whether the cross-layer encoding

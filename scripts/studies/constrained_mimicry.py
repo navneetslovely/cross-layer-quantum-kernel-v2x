@@ -663,7 +663,7 @@ def main() -> None:
         "headline": headline,
         "finding": None,     # filled below
     }
-    # --------------------------- honest verdict ------------------------------
+    # --------------------------- verdict ------------------------------
     all_rows = res[res.attack == "ALL"]
     n_up = int((all_rows.delta_constrained_minus_unconstrained_replicated
                 > 0).sum())

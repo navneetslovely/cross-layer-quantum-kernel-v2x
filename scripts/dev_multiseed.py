@@ -7,7 +7,7 @@ tests; this brings the main co-simulation task to the same statistical standard:
 seeds {7,17,27} vary the group split, the train cap, the KTA
 training, and the model seeds. Models: the two quantum kernels + the strongest
 classical baselines incl. XGBoost. Matched N: train capped group-wise to
-quantum.yaml::max_train for ALL models (the established RQ1 protocol).
+quantum.yaml::max_train for ALL models (the matched-N protocol).
 
 Checkpointed under results/dev_grid_multiseed/checkpoints (QKV2X_BUDGET_S aware;
 KTA training resumes epoch-exact). Outputs: binary CSV (per seed), multiseed

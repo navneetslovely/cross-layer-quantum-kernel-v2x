@@ -20,7 +20,7 @@ rsu:
 sweep:
   density_scale: [0.25, 0.5, 1.0]   # SUMO --scale (traffic multiplier). dropped 2.0 —
                                      # with realistic ~99% reception a density-2.0 run is ~3.9 GB/seed
-                                     # (~12 GB x3 seeds, OOM risk on 16 GB). H2 congestion now uses
+                                     # (~12 GB x3 seeds, OOM risk on 16 GB). The packet-loss study uses
                                      # feature-level packet-loss injection, not native density.
                                      # [0.25,0.5,1.0] is benign-visible + balanced + tractable (~2.5 GB).
   tx_power_dbm: [20.0]

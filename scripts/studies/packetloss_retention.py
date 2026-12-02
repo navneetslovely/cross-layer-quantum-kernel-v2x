@@ -539,7 +539,7 @@ def main():
             "absent_negatives": "dropped, because a never-formed window cannot raise "
                                 "a false alarm; for PR/recall purposes identical to "
                                 "scoring it -inf (never crosses a positive threshold). "
-                                "Counting it as a correct rejection would overclaim.",
+                                "Counting it as a correct rejection would inflate the score.",
             "population_stats_model": REF_MODEL + " (valid for all models by check V1)",
             "irrecoverable": {
                 "exact_crosslevel_window_matching":

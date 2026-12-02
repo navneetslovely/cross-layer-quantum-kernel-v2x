@@ -21,7 +21,7 @@
     },
     "fixed_population": "p=0 TEST windows of the per-level intersection fleet G_cap(p) = test groups at p=0 AND at p. The literal '(group,t_end) windows present at p=0' key is infeasible: windows are message-index entities that change identity under thinning (V2a) and the test split is re-randomised per level (V2b).",
     "failure_accounting": "per-group count-based: absent_pos = sum_g max(0, n_pos_p0(g) - n_pos_p(g)); absent positives = misses (scored below every present window via sentinel min(present)-1 for the conservative AP).",
-    "absent_negatives": "dropped, because a never-formed window cannot raise a false alarm; for PR/recall purposes identical to scoring it -inf (never crosses a positive threshold). Counting it as a correct rejection would overclaim.",
+    "absent_negatives": "dropped, because a never-formed window cannot raise a false alarm; for PR/recall purposes identical to scoring it -inf (never crosses a positive threshold). Counting it as a correct rejection would inflate the score.",
     "population_stats_model": "qsvm_crosslayer (valid for all models by check V1)",
     "irrecoverable": {
       "exact_crosslevel_window_matching": "IRRECOVERABLE -- predictions.parquet lacks t_start/rx_node and window identity is message-index-based; re-windowed thinned streams do not map 1:1 to p=0 windows.",

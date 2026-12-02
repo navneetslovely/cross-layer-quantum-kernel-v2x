@@ -28,7 +28,7 @@ namespace ns3
 {
 
 class WifiPhy;                // forward declaration; full header included in the .cc
-class UniformRandomVariable;  // for per-vehicle send-time jitter (BUG-4 fix)
+class UniformRandomVariable;  // for per-vehicle send-time jitter
 
 class BsmApplication : public Application
 {
@@ -105,7 +105,7 @@ class BsmApplication : public Application
     std::deque<TrueState> m_history;
     EventId m_sendEvent;
 
-    // BUG-4 fix: per-vehicle send-time jitter so the fleet does NOT transmit on the same
+    // Per-vehicle send-time jitter so the fleet does NOT transmit on the same
     // step grid (synchronized sends collided to ~0 reception). Seed-controlled for repro.
     Ptr<UniformRandomVariable> m_rng;
     bool m_firstSend{true};

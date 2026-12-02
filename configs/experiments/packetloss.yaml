@@ -1,8 +1,9 @@
-# H2: robustness vs packet loss (controlled injection, earlier).
+# Robustness to packet loss (controlled injection).
 # At each level, a fraction of receptions is dropped at random BEFORE windowing (faithful
 # message-level loss), and every model is trained + evaluated on that thinned data. Output:
 # detection metric vs packet loss (degradation curve) with CIs + quantum-vs-classical
-# significance. Replaces the native-density H2, which is flat post-BUG-4 (jitter fix).
+# significance. Used instead of a traffic-density sweep, which barely changes reception
+# once BSM send times are jittered per vehicle.
 kind: packetloss
 name: packetloss_dev
 runs_root: runs/dev_grid

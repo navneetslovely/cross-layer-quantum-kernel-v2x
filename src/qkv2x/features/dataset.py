@@ -325,7 +325,7 @@ def build_dataset(
     elif receiver_set != "all":
         raise ValueError(f"receiver_set must be all|rsu|vehicles, got {receiver_set!r}")
 
-    # H2 packet-loss injection: randomly drop a fraction of RECEPTIONS before
+    # Packet-loss injection: randomly drop a fraction of RECEPTIONS before
     # windowing, simulating a lossy channel. Loss is modelled at the message level (the
     # faithful model), so windows thin and some fall below min_messages, and the rate/pdr
     # features pick up the loss automatically. Seeded for reproducibility; drop_frac=0 (the

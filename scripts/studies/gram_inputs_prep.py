@@ -131,7 +131,7 @@ def main() -> None:
             assert 0 < yr[ix].sum() < len(ix), (rule, p, "single-class split")
 
     # onset variant: subset indices (split membership preserved), reducer REFIT on
-    # the retained train windows (protocol-honest), labels = frac==1 on retained.
+    # the retained train windows (protocol-consistent), labels = frac==1 on retained.
     tr_o, va_o, te_o = (ix[keep[ix]] for ix in (tr, va, te_cap))
     red_o = BlockReducer(fcfg["reduction"]).fit(X[tr_o], blocks)
     Xr_o = red_o.transform(X)

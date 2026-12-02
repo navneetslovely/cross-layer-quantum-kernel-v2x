@@ -260,7 +260,7 @@ def main() -> None:
         "nextgen_two_source_note": (
             "NextGen per-seed rows live in two shipped files produced by two runs on the SAME "
             "official-split assembly (n_test=2399, n_pos=517 in both): the main experiment run "
-            "(qsvm_crosslayer/qsvm_zz/rbf_svm/random_forest, variant 'full') and the A4 "
+            "(qsvm_crosslayer/qsvm_zz/rbf_svm/random_forest, variant 'full') and the "
             "multi-seed baseline run (knn_bagging/mlp/xgboost). Both are aggregated per source; "
             "no rows are pooled across sources for any single model."),
         "metrics": METRICS,

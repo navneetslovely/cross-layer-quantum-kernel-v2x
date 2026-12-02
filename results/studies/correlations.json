@@ -10,7 +10,7 @@
       "nextgen": "results/veremi_nextgen/veremi_nextgen_per_attack.csv variant='full' (9 models) + envelope; per-attack eval set = all test benign + that attack's positives, seed 7"
     },
     "prevalence_definition": "positive-window fraction of the SAME evaluation set on which the row's ROC/PR were computed (dev_grid: n_heldout/n_test; nextgen: n_pos/(n_pos+n_benign)); this is the PR-AUC chance baseline",
-    "reference_model": "rbf_svm -- pre-specified: the project-wide matched-N classical baseline used as the comparison anchor in RQ3/H2/H3 (pre-specified)",
+    "reference_model": "rbf_svm -- pre-specified: the project-wide matched-N classical baseline used as the comparison anchor in the cross-attack, packet-loss and low-label studies (pre-specified)",
     "envelope_policy": "best-over-models retained, labelled 'exploratory_upper_envelope'; never used for the primary claim",
     "spearman": "tie-aware (Pearson of average ranks); verified against scipy",
     "kendall": "tau-b (tie-corrected); verified against scipy",

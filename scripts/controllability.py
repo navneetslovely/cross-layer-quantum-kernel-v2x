@@ -1,4 +1,4 @@
-"""Separability ordering: model-free divergence D_full(a) vs realised detectability Y(a) (Fig. 4).
+"""Separability ordering: model-free divergence D_full(a) vs realised detectability Y(a) (screening version of Fig. 4).
 
 For each attack family a, D_S(a) is a MODEL-FREE divergence (MMD with RBF/median-heuristic +
 energy distance) between attack-`a` windows and benign windows restricted to feature subset S

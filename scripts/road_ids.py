@@ -9,7 +9,7 @@ with grouped (by capture) bootstrap CIs.
 Models (experiments.common.run_model, CPU-only statevector quantum kernels):
   qsvm_crosslayer  qsvm_zz  rbf_svm  random_forest  xgboost  mlp
 
-Headline checks (reported honestly):
+Headline checks:
   (a) cross-layer vs ZZ : does the trained cross-layer quantum kernel beat the untrained
       ZZ ablation? (cross-layer >> ZZ expected, as on the 3 V2X datasets.)
   (b) no-advantage check: quantum (best of qsvm_*) vs best classical (RF / XGBoost).
@@ -25,7 +25,7 @@ Windows are capped in the low thousands (quantum Gram is O(N^2)).
 Outputs (results/road_ids/):
   road_detection.csv  per-model PR-AUC / ROC-AUC / F1 / MCC / precision / recall + grouped
                       bootstrap CIs (pr_auc_lo/hi, roc_auc_lo/hi), n_test / n_pos
-  metadata.json  seeds, caps, models, env, headline-check verdicts, honest framing
+  metadata.json  seeds, caps, models, env, headline-check verdicts
 
 Run (CPU-only, no QPU/GPU):
   python scripts/road_ids.py
@@ -134,7 +134,7 @@ def run(window_s: float = 0.25, min_msgs: int = 15, seed: int = 7,
     df = pd.DataFrame(rows)
     save_table(df, out_dir, "road_detection.csv")
 
-    # --- headline-check verdicts (honest, from the numbers) ---
+    # --- headline-check verdicts (from the numbers) ---
     def _get(m, k):
         r = df[df["model"] == m]
         return float(r[k].iloc[0]) if len(r) and pd.notna(r[k].iloc[0]) else None

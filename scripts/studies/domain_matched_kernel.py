@@ -6,7 +6,7 @@ kernels with additive or product combination. This controls for the possibility 
 the cross-layer gain comes from structured cross-layer interaction rather than from
 the quantum representation.
 
-The paper's matched-N main-task comparison (Table I) is the dev_grid binary task at the
+The paper's replication protocol (seed-7 split) is the dev_grid binary task at the
 quantum cap: 3,023 train / 6,000 test windows, blockwise-PCA 4 mobility + 4 network
 dims, split seed 7 (produced by scripts/dev_multiseed.py, seed-7 rows of
 results/dev_grid_multiseed/binary_results.csv). This script reproduces that EXACT
@@ -27,9 +27,9 @@ Controls in the SAME run, same selection protocol:
 Reproductions for protocol identity (existing artifacts re-used, nothing modified):
     qsvm_crosslayer  scores from results/dev_grid_multiseed/checkpoints/
                      res_qsvm_crosslayer_s7.json (+ refit from the cached seed-7 Gram
-                     as a verification) -- the published Table-I quantum row
+                     as a verification) -- the published seed-7 quantum row
     rbf_svm_repro  build_baseline('rbf_svm', configs/baselines.yaml, seed=7) refit on
-                     the same reduced coordinates -- the published Table-I classical row
+                     the same reduced coordinates -- the published seed-7 classical row
 
 Hyperparameters: per-block gamma from the MEDIAN HEURISTIC on TRAIN ONLY
 (gamma0 = 1 / median of squared pairwise Euclidean distances), refined over the grid
@@ -38,7 +38,7 @@ Hyperparameters: per-block gamma from the MEDIAN HEURISTIC on TRAIN ONLY
 TRAIN ONLY (GroupKFold by transmitter group, average-precision scorer -- the same scorer
 QuantumKernelSVM uses internally). NOTHING is tuned on the test split.
 
-Scoring: the SAME 6,000-window test split as Table I. ROC-AUC + PR-AUC (PR-AUC is
+Scoring: the SAME 6,000-window test split as the replication protocol. ROC-AUC + PR-AUC (PR-AUC is
 average_precision_score, the published definition; the trapezoidal PR integral is also
 reported) with GROUPED bootstrap 95% CIs (B=1000, resampling test transmitter groups),
 plus grouped PAIRED bootstrap tests of each structured kernel vs the published
@@ -92,9 +92,9 @@ from qkv2x.models.qsvm import QuantumKernelSVM                       # noqa: E40
 RESULTS = REPO / "results"
 OUT = RESULTS / "studies"
 OUT.mkdir(parents=True, exist_ok=True)
-CK = RESULTS / "dev_grid_multiseed" / "checkpoints"     # Table-I checkpoints (read-only)
+CK = RESULTS / "dev_grid_multiseed" / "checkpoints"     # replication-protocol checkpoints (read-only)
 
-SPLIT_SEED = 7            # configs/features.yaml::splits.seed (Table-I seed-7 row)
+SPLIT_SEED = 7            # configs/features.yaml::splits.seed (replication-protocol seed-7 row)
 TRAIN_CAP, TRAIN_CAP_SEED = 3000, 7    # dev_multiseed: _cap_train_groupwise(tr,...,seed)
 TEST_CAP, TEST_CAP_SEED = 6000, 8      # dev_multiseed: _cap_train_groupwise(te,...,seed+1)
 GAMMA_FACTORS = [0.5, 1.0, 2.0]
@@ -105,7 +105,7 @@ BASELINE_SEED = 7         # dev_multiseed passes seed=7 to build_baseline at see
 
 
 # --------------------------------------------------------------------------- #
-# Data assembly -- byte-identical to scripts/dev_multiseed.py (Table I)
+# Data assembly -- byte-identical to scripts/dev_multiseed.py (replication protocol)
 # --------------------------------------------------------------------------- #
 def load_table1_protocol():
     df = pd.read_parquet(REPO / "runs" / "dev_grid" / "features.parquet")
@@ -121,18 +121,18 @@ def load_table1_protocol():
     tr = _cap_train_groupwise(tr, groups, TRAIN_CAP, TRAIN_CAP_SEED)
     te = _cap_train_groupwise(te, groups, TEST_CAP, TEST_CAP_SEED)
 
-    # verify the split against the stored Table-I artifacts (bit-exact expected)
+    # verify the split against the stored replication-protocol artifacts (bit-exact expected)
     stored = json.loads((CK / "res_rbf_svm_s7.json").read_text())
     split_y_match = bool(np.array_equal(np.array(stored["y"]), y[te]))
     split_g_match = bool(np.array_equal(np.array(stored["groups"]), groups[te]))
 
     # reduced coordinates: refit the published BlockReducer on THIS train split and
-    # cross-check against the checkpointed matrix actually used by Table I
+    # cross-check against the checkpointed matrix actually used by the replication protocol
     red = fit_reducer(feats["reduction"], X, blocks, tr)
     Xr_refit = red.transform(X)
     Xr_ck = np.load(CK / "reduced_s7.npz")["Xr"]
     reducer_max_abs_diff = float(np.max(np.abs(Xr_refit - Xr_ck)))
-    Xr = Xr_ck  # use the exact Table-I artifact (refit shown to match)
+    Xr = Xr_ck  # use the exact replication-protocol artifact (refit shown to match)
 
     checks = {
         "n_windows": int(len(y)), "n_train": int(len(tr)), "n_val": int(len(va)),
@@ -227,7 +227,7 @@ def main() -> None:
     print(f"protocol checks: {json.dumps(checks)}", flush=True)
     if not (checks["test_split_y_matches_table1_checkpoint"]
             and checks["test_split_groups_match_table1_checkpoint"]):
-        raise SystemExit("ABORT: reproduced split does not match the Table-I checkpoint")
+        raise SystemExit("ABORT: reproduced split does not match the replication-protocol checkpoint")
 
     quantum_cfg = load_yaml(str(REPO / "configs" / "quantum.yaml"))
     baselines_cfg = load_yaml(str(REPO / "configs" / "baselines.yaml"))
@@ -340,13 +340,13 @@ def main() -> None:
           f"best={bp}; refit-vs-stored max|d-score| = {rbf_refit_max_abs_diff:.3e}",
           flush=True)
 
-    # ---- published Table-I context numbers (provenance cited) ----
+    # ---- published replication-protocol context numbers (provenance cited) ----
     b1 = pd.read_csv(RESULTS / "dev_grid_multiseed" / "binary_results.csv")
     s7 = b1[b1.seed == 7].set_index("model")
     ms = pd.read_csv(RESULTS / "dev_grid_multiseed" / "multiseed.csv").set_index("model")
     published = {
         "source_seed7": "results/dev_grid_multiseed/binary_results.csv (seed-7 rows; "
-                        "produced by scripts/dev_multiseed.py = Table I matched-N)",
+                        "produced by scripts/dev_multiseed.py = replication protocol)",
         "source_multiseed": "results/dev_grid_multiseed/multiseed.csv (3-seed mean+-std)",
         "qsvm_crosslayer_seed7": {"pr_auc": float(s7.loc["qsvm_crosslayer", "pr_auc"]),
                                   "roc_auc": float(s7.loc["qsvm_crosslayer", "roc_auc"])},
@@ -358,7 +358,7 @@ def main() -> None:
         "rbf_svm_3seed_mean": {"pr_auc": float(ms.loc["rbf_svm", "pr_auc_mean"]),
                                "roc_auc": float(ms.loc["rbf_svm", "roc_auc_mean"])},
         "note": ("The '0.843 vs 0.850' sanity-binary numbers come "
-                 "from the RQ1 sanity run; the maintained matched-N Table-I artifact is "
+                 "from an earlier sanity run; the maintained matched-N artifact is "
                  "the seed-7 row reproduced here (qsvm_crosslayer PR 0.875 / ROC 0.925, "
                  "rbf_svm PR 0.892 / ROC 0.933)."),
     }
@@ -422,7 +422,7 @@ def main() -> None:
         "runtime_s": round(time.time() - t0, 1),
         "item": "domain_kernel domain-matched classical kernel control",
         "protocol": {
-            "task": "dev_grid main binary detection, matched-N Table-I protocol",
+            "task": "dev_grid main binary detection, matched-N replication protocol",
             "data": "runs/dev_grid/features.parquet (90,553 windows, 19 features)",
             "split": {"fn": "qkv2x.experiments.common.group_split",
                       "test_frac": float(feats["splits"]["test_frac"]),

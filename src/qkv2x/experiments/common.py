@@ -365,9 +365,9 @@ def run_model(name, data: ExperimentData, Xr, idx, cfgs) -> dict:
         return _result(name, data, te, scores, preds)
 
     if name == "ocsvm_classical":
-        # Classical one-class SVM (RBF) — the honest counterpart to ocsvm_quantum. Learns the
+        # Classical one-class SVM (RBF) — the counterpart to ocsvm_quantum. Learns the
         # benign manifold from benign-only windows and flags anomalies, so it barely needs
-        # labelled ATTACKS (the H3 low-label question). nu is picked on the val set by ROC-AUC,
+        # labelled ATTACKS (the low-label question). nu is picked on the val set by ROC-AUC,
         # mirroring the quantum OC-SVM's nu selection so the two are a fair head-to-head.
         from sklearn.metrics import roc_auc_score
         from sklearn.svm import OneClassSVM
@@ -460,7 +460,7 @@ def run_model_multiclass(name, data: ExperimentData, Xr, idx, cfgs, y) -> np.nda
 
 
 # --------------------------------------------------------------------------- #
-# Quantum-vs-classical geometric difference per attack class (H2 explanation)
+# Quantum-vs-classical geometric difference per attack class
 # --------------------------------------------------------------------------- #
 def geometric_difference_per_attack(data: ExperimentData, Xr, idx, cfgs,
                                     max_samples=400, seed=0) -> dict:

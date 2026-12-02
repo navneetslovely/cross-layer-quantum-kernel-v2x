@@ -1,4 +1,4 @@
-# RQ3: cross-attack generalisation — train on subset of attacks, test on held-out attack
+# Cross-attack generalisation — train on subset of attacks, test on held-out attack
 kind: crossattack
 name: crossattack_dev
 runs_root: runs/dev_grid

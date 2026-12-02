@@ -232,7 +232,7 @@ def main() -> None:
                 "orderings_identical": bool(abs(rho_m - 1.0) < 1e-12),
             }
 
-    # ---- coverage bookkeeping (models differ per dataset -- report honestly) --
+    # ---- coverage bookkeeping (models differ per dataset) --
     coverage = {}
     for ds, sub in auc.groupby("dataset"):
         divergence_attacks = sorted(divergence[divergence.dataset == ds]["attack"].unique())

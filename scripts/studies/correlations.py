@@ -676,7 +676,7 @@ def main() -> None:
                                   "chance baseline"),
         "reference_model": (f"{REFERENCE_MODEL} -- pre-specified: the project-wide "
                             "matched-N classical baseline used as the comparison "
-                            "anchor in RQ3/H2/H3 (pre-specified)"),
+                            "anchor in the cross-attack, packet-loss and low-label studies (pre-specified)"),
         "envelope_policy": ("best-over-models retained, labelled "
                             "'exploratory_upper_envelope'; never used for the "
                             "primary claim"),

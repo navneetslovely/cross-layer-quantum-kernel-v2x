@@ -1,4 +1,4 @@
-"""H2 — detection vs channel degradation.
+"""Detection vs channel degradation.
 
 Trains every model at a reference sweep point and evaluates it at every sweep
 point, producing degradation curves (metric vs measured packet loss). Also fits
@@ -208,7 +208,7 @@ def run(config_path: str, cfgs_override: dict | None = None) -> dict:
             deg = {"status": f"fit_failed: {exc}",
                    "packet_loss": pls[ok].tolist(), "empirical_auc": aucs[ok].tolist()}
 
-    # --- g_CQ per attack class (H2 explanation) -----------------------------
+    # --- g_CQ per attack class -----------------------------
     gcq = {}
     if cfg.get("per_point_diagnostics", True):
         gcq = geometric_difference_per_attack(
